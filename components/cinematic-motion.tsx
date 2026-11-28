@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function CinematicMotion({ children }: { children: React.ReactNode }) {
+  const [showPreloader, setShowPreloader] = useState(false);
+
+  useEffect(() => {
+    const hasSeenIntro = window.sessionStorage.getItem("geevishman-cinematic-intro");
+    if (!hasSeenIntro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShowPreloader(true);
+      window.sessionStorage.setItem("geevishman-cinematic-intro", "true");
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lenis: Lenis | null = null;
+    let ticker: ((time: number) => void) | null = null;
+
+    if (!reducedMotion) {
+      lenis = new Lenis({ autoRaf: false, lerp: 0.085, smoothWheel: true, syncTouch: false });
+      lenis.on("scroll", ScrollTrigger.update);
+      ticker = (time) => lenis?.raf(time * 1000);
+      gsap.ticker.add(ticker);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>("[data-cinematic-heading]").forEach((heading) => {
+        gsap.fromTo(heading, { y: 42, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.05, ease: "power3.out", scrollTrigger: { trigger: heading, start: "top 88%", once: true } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-cinematic-card]").forEach((card) => {
+        gsap.fromTo(card, { y: 34, opacity: 0, scale: 0.97, filter: "blur(8px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 92%", once: true } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-cinematic-hero-heading]").forEach((heading) => {
+        gsap.fromTo(heading, { y: 68, opacity: 0, scale: 0.96, filter: "blur(16px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.25, delay: 0.18, ease: "power4.out" });
+      });
+    });
+
+    return () => {
+      ctx.revert();
+      if (ticker) gsap.ticker.remove(ticker);
+      lenis?.destroy();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!showPreloader) return;
+    const preloader = document.querySelector<HTMLElement>("[data-cinematic-preloader]");
+    if (!preloader) return;
+    const logo = preloader.querySelector<HTMLElement>("[data-preloader-logo]");
+    const progress = preloader.querySelector<HTMLElement>("[data-preloader-progress]");
+    const timeline = gsap.timeline({ delay: 0.05, onComplete: () => setShowPreloader(false) });
+    timeline.fromTo(logo, { y: 20, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" });
+    timeline.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "power2.inOut" }, "-=0.2");
+    timeline.to(preloader, { yPercent: -100, duration: 0.72, ease: "power4.inOut" }, "+=0.14");
+    return () => {
+      timeline.kill();
+    };
+  }, [showPreloader]);
+
+  return <>{showPreloader && <div className="cinematic-preloader" data-cinematic-preloader aria-hidden="true"><div data-preloader-logo className="cinematic-preloader-logo"><Image className="h-auto w-[210px]" src="/brand/geevishman-horizontal.png" alt="Geevishman Group" width={556} height={205} priority /><span className="sr-only">Geevishman Group</span></div><div className="cinematic-preloader-track"><span data-preloader-progress /></div></div>}{children}</>;
+}
