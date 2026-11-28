@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   ArrowDown,
@@ -26,14 +26,10 @@ import {
   Target,
   Workflow,
 } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { LucideIcon } from "lucide-react";
 import type { FaqItem } from "@/lib/data";
 import { getSector, itFaqs, itIndustries, techStack, whyChooseIT } from "@/lib/data";
 import styles from "./it-sector-cinematic.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const motionTokens = {
   ease: "power3.out",
@@ -136,7 +132,7 @@ export function ITCinematicExperience() {
   const sector = getSector("it");
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const documentElement = document.documentElement;
@@ -145,8 +141,16 @@ export function ITCinematicExperience() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return () => { documentElement.style.overflowX = previousOverflowX; };
 
-    const cleanups: Array<() => void> = [];
-    const context = gsap.context(() => {
+    let disposed = false;
+    let cleanupMotion: (() => void) | undefined;
+
+    void (async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      if (disposed) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const cleanups: Array<() => void> = [];
+      const context = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       const setupHero = () => {
@@ -267,9 +271,19 @@ export function ITCinematicExperience() {
       mm.add("(max-width: 899px)", () => { setupStory(false); setupVision(false); setupProblems(false); setupAIShowcase(false); setupIndustries(false); setupTimeline(false); });
       cleanups.push(() => mm.revert());
       requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, rootRef);
+      }, rootRef);
 
-    return () => { cleanups.forEach((cleanup) => cleanup()); context.revert(); documentElement.style.overflowX = previousOverflowX; };
+      cleanupMotion = () => {
+        cleanups.forEach((cleanup) => cleanup());
+        context.revert();
+      };
+    })();
+
+    return () => {
+      disposed = true;
+      cleanupMotion?.();
+      documentElement.style.overflowX = previousOverflowX;
+    };
   }, []);
 
   if (!sector) return null;

@@ -8,13 +8,15 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setReady(true);
     const element = ref.current;
     if (!element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const aboveFold = element.getBoundingClientRect().top < window.innerHeight * 0.9;
+    if (aboveFold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReady(true);
       setVisible(true);
       return;
     }
+    setReady(true);
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setVisible(true);

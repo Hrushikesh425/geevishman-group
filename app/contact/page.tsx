@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock3, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
@@ -5,9 +6,11 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { sectors } from "@/lib/data";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Contact Us",
   description: "Start a conversation with Geevishman Group about technology, printing, logistics, education, agriculture, engineering, infrastructure, or a partnership opportunity.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact" },
 };
 
 export default function ContactPage() {

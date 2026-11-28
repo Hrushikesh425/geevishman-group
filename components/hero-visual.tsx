@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowUpRight, BarChart3, Bot, Cloud, Sparkles } from "lucide-react";
 
@@ -50,7 +51,8 @@ export function HeroVisual({ image, label = "One group. Many possibilities." }: 
       <span className="hero-spark hero-spark-one" aria-hidden="true" />
       <span className="hero-spark hero-spark-two" aria-hidden="true" />
       <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-between gap-4 pt-14">
-        <div className="hero-photo mx-auto w-full max-w-[520px]" style={{ backgroundImage: `linear-gradient(135deg, rgba(9, 44, 107, .78), rgba(14, 159, 110, .38)), url(${visualImage})` }} role="img" aria-label="Abstract technology and industry visual">
+        <div className="hero-photo relative mx-auto min-h-[220px] w-full max-w-[520px]">
+          <Image src={visualImage} alt="Abstract technology and industry visual" fill priority sizes="(max-width: 640px) 100vw, 520px" quality={75} className="object-cover" />
           <div className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-6 text-white sm:p-7">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#BEE9D7]"><Sparkles className="h-4 w-4" aria-hidden="true" /> Connected thinking, grounded execution</div>
             <p className="mt-3 max-w-[310px] text-2xl font-semibold leading-tight tracking-[-0.04em]">Ideas become impact when the right capabilities work together.</p>

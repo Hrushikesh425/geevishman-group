@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Quote, Sparkles } from "lucide-react";
 import { CTABanner } from "@/components/cta-banner";
@@ -17,25 +18,23 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-[#ECF1F7] bg-[#FBFDFF]">
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
         <div className="container-shell relative z-10 grid gap-8 pb-10 pt-10 sm:pb-14 sm:pt-14 lg:grid-cols-[1.03fr_.97fr] lg:items-center lg:gap-8 lg:pb-16 lg:pt-16">
-          <Reveal>
-            <ScrollLinked variant="headline" className="max-w-[670px]">
-              <span className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[#0E9F6E]" /> A Diversified Business Group</span>
-              <h1 data-cinematic-hero-heading className="heading-display mt-6 text-[44px] leading-[0.99] sm:text-6xl lg:text-[70px]">Building Businesses.<br /><span className="text-[#0B3D91]">Empowering Industries.</span><br />Creating Tomorrow.</h1>
-              <p className="body-lead mt-6 max-w-[610px]">Geevishman Group delivers excellence across IT, printing, education, agriculture, import-export, logistics, engineering, infrastructure, and creative services.</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="#sectors" className="button-primary">Explore Our Sectors <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                <Link href="/contact" className="button-secondary">Contact Us <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
-              </div>
-              <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-semibold text-[#6C7F93]">
-                {[
-                  ["9+", "Business Sectors"],
-                  ["15+", "Years Combined Experience"],
-                  ["100%", "Customer-First"],
-                ].map(([value, label]) => <div key={label} className="flex items-center gap-2"><span className="text-base font-extrabold text-[#0B3D91]">{value}</span><span>{label}</span></div>)}
-              </div>
-            </ScrollLinked>
-          </Reveal>
-          <Reveal delay={1}><ScrollLinked variant="hero"><HeroVisual /></ScrollLinked></Reveal>
+          <ScrollLinked variant="headline" className="max-w-[670px]">
+            <span className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[#0E9F6E]" /> A Diversified Business Group</span>
+            <h1 data-cinematic-hero-heading className="heading-display mt-6 text-[44px] leading-[0.99] sm:text-6xl lg:text-[70px]">Building Businesses.<br /><span className="text-[#0B3D91]">Empowering Industries.</span><br />Creating Tomorrow.</h1>
+            <p className="body-lead mt-6 max-w-[610px]">Geevishman Group delivers excellence across IT, printing, education, agriculture, import-export, logistics, engineering, infrastructure, and creative services.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="#sectors" className="button-primary">Explore Our Sectors <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/contact" className="button-secondary">Contact Us <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-semibold text-[#6C7F93]">
+              {[
+                ["9+", "Business Sectors"],
+                ["15+", "Years Combined Experience"],
+                ["100%", "Customer-First"],
+              ].map(([value, label]) => <div key={label} className="flex items-center gap-2"><span className="text-base font-extrabold text-[#0B3D91]">{value}</span><span>{label}</span></div>)}
+            </div>
+          </ScrollLinked>
+          <ScrollLinked variant="hero"><HeroVisual /></ScrollLinked>
         </div>
         <div className="container-shell relative z-10 pb-6 sm:pb-8">
           <div className="grid gap-3 rounded-[22px] border border-[#DFE8F2] bg-white p-3 shadow-[0_10px_30px_rgba(15,43,75,0.06)] sm:grid-cols-2 lg:grid-cols-4">
@@ -48,7 +47,8 @@ export default function HomePage() {
         <div className="container-shell grid gap-12 lg:grid-cols-[.86fr_1.14fr] lg:items-center">
           <Reveal>
             <ScrollLinked variant="parallax" strength={0.8} className="relative overflow-hidden rounded-[30px] bg-[#EAF2FF] p-5 sm:p-7">
-              <div className="hero-photo min-h-[320px] bg-[linear-gradient(135deg,rgba(9,44,107,.8),rgba(14,159,110,.38)),url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center">
+              <div className="hero-photo relative min-h-[320px]">
+                <Image src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85" alt="Business team collaborating around a table" fill sizes="(max-width: 1024px) 100vw, 420px" quality={75} className="object-cover" />
                 <div className="relative z-10 flex min-h-[320px] flex-col justify-between p-5 sm:p-6">
                   <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80"><Sparkles className="h-3.5 w-3.5 text-[#8FE0BF]" /> Connected capabilities</span>
                   <div><p className="max-w-[280px] text-3xl font-semibold leading-tight tracking-[-0.06em] text-white">Many sectors.<br />One standard of care.</p><div className="mt-5 flex items-center gap-2 text-xs font-semibold text-white/65"><span className="h-2 w-2 rounded-full bg-[#60D2A9]" /> Built for lasting value</div></div>

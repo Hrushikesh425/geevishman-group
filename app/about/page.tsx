@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { CTABanner } from "@/components/cta-banner";
@@ -7,9 +9,11 @@ import { SectionHeading } from "@/components/section-heading";
 import { ScrollLinked } from "@/components/scroll-linked";
 import { leadership, sectors, values } from "@/lib/data";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About Geevishman Group",
   description: "Learn how Geevishman Group brings together technology, industry, education, trade, and infrastructure capabilities to create long-term value.",
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about" },
 };
 
 export default function AboutPage() {
@@ -19,7 +23,8 @@ export default function AboutPage() {
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
         <div className="container-shell relative z-10 grid gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-16">
           <Reveal><span className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[#0E9F6E]" /> About Geevishman Group</span><h1 data-cinematic-hero-heading className="heading-display mt-6 max-w-[700px] text-5xl leading-[1.02] sm:text-6xl lg:text-[68px]">A Group Built on <span className="text-[#0B3D91]">Trust, Innovation</span> & Excellence</h1><p className="body-lead mt-6 max-w-[610px]">Geevishman Group is a diversified organization delivering value across technology, industry, education, trade, and infrastructure.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link className="button-primary" href="/#sectors">Explore Our Sectors <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link className="button-secondary" href="/contact">Meet us in conversation <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link></div></Reveal>
-          <Reveal delay={1}><ScrollLinked variant="hero" strength={0.8} className="relative overflow-hidden rounded-[32px] border border-[#D7E3F1] bg-white p-3 shadow-[0_20px_55px_rgba(15,43,75,0.1)] sm:p-4"><div className="hero-photo min-h-[320px] bg-[linear-gradient(135deg,rgba(9,44,107,.8),rgba(14,159,110,.38)),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center"><div className="relative z-10 flex min-h-[320px] flex-col justify-between p-5 sm:p-6"><span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80"><Sparkles className="h-3.5 w-3.5 text-[#8FE0BF]" /> One group, many perspectives</span><div><p className="max-w-[300px] text-3xl font-semibold leading-tight tracking-[-0.06em] text-white">Progress is a team sport.</p><p className="mt-4 max-w-[300px] text-sm leading-6 text-white/65">We connect people, expertise, and practical execution around the outcomes that matter.</p></div></div></div><div className="absolute bottom-5 right-5 rounded-2xl border border-white bg-white px-4 py-3 shadow-lg"><p className="text-xl font-bold text-[#0B3D91]">09</p><p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.13em] text-[#7A8CA0]">Business divisions</p></div></ScrollLinked></Reveal>
+          <Reveal delay={1}><ScrollLinked variant="hero" strength={0.8} className="relative overflow-hidden rounded-[32px] border border-[#D7E3F1] bg-white p-3 shadow-[0_20px_55px_rgba(15,43,75,0.1)] sm:p-4"><div className="hero-photo relative min-h-[320px]"><Image src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Geevishman Group team collaborating" fill priority sizes="(max-width: 1024px) 100vw, 480px" quality={75} className="object-cover" /><div className="relative z-10 flex min-h-[320px] flex-col justify-between p-5 sm:p-6">
+<span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80"><Sparkles className="h-3.5 w-3.5 text-[#8FE0BF]" /> One group, many perspectives</span><div><p className="max-w-[300px] text-3xl font-semibold leading-tight tracking-[-0.06em] text-white">Progress is a team sport.</p><p className="mt-4 max-w-[300px] text-sm leading-6 text-white/65">We connect people, expertise, and practical execution around the outcomes that matter.</p></div></div></div><div className="absolute bottom-5 right-5 rounded-2xl border border-white bg-white px-4 py-3 shadow-lg"><p className="text-xl font-bold text-[#0B3D91]">09</p><p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.13em] text-[#7A8CA0]">Business divisions</p></div></ScrollLinked></Reveal>
         </div>
       </section>
 
