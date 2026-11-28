@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-export function CTABanner({ title = "Let’s Build Something Exceptional Together", description = "Have a project, business requirement, or partnership opportunity? The Geevishman Group team is ready to help.", buttonLabel = "Contact Us Today", buttonHref = "/contact" }: { title?: string; description?: string; buttonLabel?: string; buttonHref?: string }) {
+export function CTABanner({ title = "Let’s Build Something Exceptional Together", description = "Have a project, business requirement, or partnership opportunity? The Geevishman team is ready to help.", buttonLabel = "Contact Us Today", buttonHref = "/contact" }: { title?: string; description?: string; buttonLabel?: string; buttonHref?: string }) {
   return (
     <section className="container-shell section-pad-compact">
       <div className="noise relative overflow-hidden rounded-[30px] bg-[#082F73] px-6 py-10 text-white shadow-[0_22px_55px_rgba(11,61,145,0.2)] sm:px-10 sm:py-12 lg:px-14">

@@ -86,5 +86,5 @@ export function CinematicMotion({ children }: { children: React.ReactNode }) {
     };
   }, [showPreloader]);
 
-  return <>{showPreloader && <div className="cinematic-preloader" data-cinematic-preloader aria-hidden="true"><div data-preloader-logo className="cinematic-preloader-logo"><Image className="h-auto w-[210px]" src="/brand/geevishman-horizontal.png" alt="Geevishman Group" width={556} height={205} /><span className="sr-only">Geevishman Group</span></div><div className="cinematic-preloader-track"><span data-preloader-progress /></div></div>}{children}</>;
+  return <>{showPreloader && <div className="cinematic-preloader" data-cinematic-preloader aria-hidden="true"><div data-preloader-logo className="cinematic-preloader-logo"><Image className="h-auto w-[210px]" src="/brand/geevishman-horizontal.png" alt="Geevishman" width={556} height={205} /><span className="sr-only">Geevishman</span></div><div className="cinematic-preloader-track"><span data-preloader-progress /></div></div>}{children}</>;
 }

@@ -3,13 +3,22 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { sectors } from "@/lib/data";
+import { SITE_BRAND_NAME, SITE_EMAIL, SITE_PHONES } from "@/lib/site";
 
 const mobileDrawerId = "mobile-navigation-drawer";
 const mobileSectorsId = "mobile-sectors-menu";
+const desktopSectorsMenuId = "desktop-sectors-menu";
 const focusableSelector = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+
+const sectorGroups = [
+  { title: "Technology & Creative", slugs: ["it", "graphic-design"] },
+  { title: "Industry & Infrastructure", slugs: ["printing-offset", "engineering-contracting", "infrastructure"] },
+  { title: "Education & Agriculture", slugs: ["education", "agriculture"] },
+  { title: "Trade & Logistics", slugs: ["import-export", "shipping-logistics"] },
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -57,29 +66,31 @@ export function Header() {
     }, 500);
   };
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setMobileSectorsOpen(false);
-    cancelDesktopClose();
+  const closeDesktopSectors = useCallback(() => {
+    if (desktopCloseTimerRef.current !== null) {
+      window.clearTimeout(desktopCloseTimerRef.current);
+      desktopCloseTimerRef.current = null;
+    }
     setDesktopSectorsOpen(false);
     setDesktopSectorsPinned(false);
-  }, [pathname]);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileSectorsOpen(pathname.startsWith("/sectors"));
+    closeDesktopSectors();
+  }, [pathname, closeDesktopSectors]);
 
   useEffect(() => () => cancelDesktopClose(), []);
 
   useEffect(() => {
     const onOutsidePointerDown = (event: PointerEvent) => {
       if (!desktopSectorsPinned || !desktopMenuRef.current || desktopMenuRef.current.contains(event.target as Node)) return;
-      if (desktopCloseTimerRef.current !== null) {
-        window.clearTimeout(desktopCloseTimerRef.current);
-        desktopCloseTimerRef.current = null;
-      }
-      setDesktopSectorsPinned(false);
-      setDesktopSectorsOpen(false);
+      closeDesktopSectors();
     };
     document.addEventListener("pointerdown", onOutsidePointerDown);
     return () => document.removeEventListener("pointerdown", onOutsidePointerDown);
-  }, [desktopSectorsPinned]);
+  }, [desktopSectorsPinned, closeDesktopSectors]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -95,9 +106,7 @@ export function Header() {
           setMobileSectorsOpen(false);
           window.requestAnimationFrame(() => mobileSectorsButtonRef.current?.focus());
         } else {
-          setMobileOpen(false);
-          setMobileSectorsOpen(false);
-          window.requestAnimationFrame(() => triggerRef.current?.focus());
+          closeMobileMenu(true);
         }
         return;
       }
@@ -129,34 +138,41 @@ export function Header() {
       if (window.innerWidth >= 1024) {
         setMobileOpen(false);
         setMobileSectorsOpen(false);
+      } else {
+        closeDesktopSectors();
       }
     };
     window.addEventListener("resize", onDesktopResize);
     return () => window.removeEventListener("resize", onDesktopResize);
-  }, []);
+  }, [closeDesktopSectors]);
 
   useEffect(() => {
     const onDesktopEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        cancelDesktopClose();
-        setDesktopSectorsOpen(false);
-        setDesktopSectorsPinned(false);
+        closeDesktopSectors();
         window.requestAnimationFrame(() => desktopTriggerRef.current?.focus());
       }
     };
     window.addEventListener("keydown", onDesktopEscape);
     return () => window.removeEventListener("keydown", onDesktopEscape);
-  }, []);
+  }, [closeDesktopSectors]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E6ECF3]/90 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#E6ECF3]/90 bg-white/95 backdrop-blur-xl">
+      <div className="hidden border-b border-[#DCE7F3] bg-[#0B3D91] sm:block">
+        <div className="container-shell flex h-9 items-center justify-between text-[10px] font-semibold text-white/75">
+          <a className="inline-flex items-center gap-2 transition hover:text-white" href={SITE_PHONES[0].href}><Phone className="h-3 w-3" aria-hidden="true" />{SITE_PHONES[0].label}</a>
+          <a className="inline-flex items-center gap-2 transition hover:text-white" href={`mailto:${SITE_EMAIL}`}><Mail className="h-3 w-3" aria-hidden="true" />{SITE_EMAIL}</a>
+        </div>
+      </div>
+
       <div className="container-shell">
-        <div className="flex h-[76px] items-center justify-between gap-5">
-          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Geevishman Group home">
-            <Image className="h-auto w-[154px] transition duration-300 group-hover:scale-[1.02] sm:w-[174px]" src="/brand/geevishman-horizontal.png" alt="Geevishman Group" width={556} height={205} priority />
+        <div className="flex h-[68px] items-center justify-between gap-5">
+          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label={`${SITE_BRAND_NAME} home`}>
+            <Image className="h-auto w-[148px] transition duration-300 group-hover:scale-[1.02] sm:w-[168px]" src="/brand/geevishman-horizontal.png" alt={SITE_BRAND_NAME} width={556} height={205} priority />
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
             <Link className={`nav-link ${pathname === "/" ? "nav-link-active" : ""}`} href="/">Home</Link>
             <Link className={`nav-link ${isActive("/about") ? "nav-link-active" : ""}`} href="/about">About</Link>
             <div ref={desktopMenuRef} className="relative" onMouseEnter={openDesktopSectors} onMouseLeave={scheduleDesktopClose}>
@@ -166,11 +182,10 @@ export function Header() {
                 className={`nav-link inline-flex items-center gap-1.5 ${sectorsActive ? "nav-link-active" : ""}`}
                 aria-expanded={desktopSectorsOpen}
                 aria-haspopup="true"
-                aria-controls="desktop-sectors-menu"
+                aria-controls={desktopSectorsMenuId}
                 onClick={() => {
                   if (desktopSectorsPinned) {
-                    setDesktopSectorsPinned(false);
-                    setDesktopSectorsOpen(false);
+                    closeDesktopSectors();
                   } else {
                     setDesktopSectorsPinned(true);
                     openDesktopSectors();
@@ -181,16 +196,48 @@ export function Header() {
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${desktopSectorsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               {desktopSectorsOpen && (
-                <div className="dropdown-bridge absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3" onMouseEnter={openDesktopSectors} onMouseLeave={scheduleDesktopClose}>
-                  <div id="desktop-sectors-menu" className="grid grid-cols-2 gap-1 rounded-[22px] border border-[#DDE7F2] bg-white p-3 shadow-[0_24px_55px_rgba(15,43,75,0.16)]">
-                    {sectors.map((sector) => {
-                      const Icon = sector.icon;
-                      return <Link key={sector.slug} href={`/sectors/${sector.slug}`} className="group flex items-center gap-3 rounded-2xl p-3 transition hover:bg-[#F3F7FD]"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FE] text-[#0B3D91] transition group-hover:bg-[#0B3D91] group-hover:text-white"><Icon className="h-4 w-4" aria-hidden="true" /></span><span><span className="block text-[12px] font-bold text-[#102A43]">{sector.name}</span><span className="mt-0.5 block text-[10px] leading-4 text-[#7B8EA5]">Explore division</span></span></Link>;
-                    })}
+                <>
+                  <button type="button" aria-label="Close sectors menu" className="fixed inset-x-0 bottom-0 top-[104px] z-40 cursor-default bg-[#072B67]/10" onClick={closeDesktopSectors} />
+                  <div id={desktopSectorsMenuId} className="fixed inset-x-0 top-[104px] z-50 border-b border-[#DDE7F2] bg-white shadow-[0_24px_60px_rgba(15,43,75,0.18)]" onMouseEnter={openDesktopSectors} onMouseLeave={scheduleDesktopClose}>
+                    <div className="container-shell py-5">
+                      <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                          {sectorGroups.map((group) => (
+                            <div key={group.title} className="rounded-2xl border border-[#E1E8F0] bg-[#F8FAFC] p-4">
+                              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">{group.title}</p>
+                              <div className="mt-3 space-y-1">
+                                {group.slugs.map((slug) => {
+                                  const sector = sectors.find((item) => item.slug === slug);
+                                  if (!sector) return null;
+                                  const Icon = sector.icon;
+                                  return (
+                                    <Link onClick={closeDesktopSectors} key={slug} href={`/sectors/${slug}`} className="group flex items-center gap-2.5 rounded-xl px-2 py-2 transition hover:bg-white">
+                                      <Icon className="h-3.5 w-3.5 shrink-0 text-[#0B3D91]" aria-hidden="true" />
+                                      <span className="text-[11px] font-semibold text-[#52677D] transition group-hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="hidden rounded-[22px] bg-[#0B3D91] p-5 text-white lg:block">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A9E5CB]">Need guidance?</span>
+                          <p className="mt-4 text-xl font-semibold leading-7">Not sure which division fits?</p>
+                          <p className="mt-3 text-xs leading-5 text-white/65">Tell us your goal and we will point you to the right starting point.</p>
+                          <Link onClick={closeDesktopSectors} href="/contact" className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-white">Talk to our team <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+                        </div>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between border-t border-[#E7EDF4] pt-3">
+                        <span className="text-[11px] font-semibold text-[#7A8CA0]">Explore all divisions</span>
+                        <Link onClick={closeDesktopSectors} href="/contact" className="inline-flex items-center gap-2 text-[11px] font-bold text-[#0B3D91]">Need guidance? Talk to us <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </>
               )}
             </div>
+            <Link className={`nav-link ${isActive("/insights") ? "nav-link-active" : ""}`} href="/insights">Insights</Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -219,23 +266,39 @@ export function Header() {
         aria-modal="true"
         aria-labelledby="mobile-drawer-title"
         aria-hidden={!mobileOpen}
-        className={`fixed inset-y-0 right-0 z-[70] flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-y-auto border-l border-[#DDE7F2] bg-white shadow-[-18px_0_50px_rgba(15,43,75,0.18)] transition-transform duration-300 ease-out lg:hidden ${mobileOpen ? "translate-x-0" : "pointer-events-none invisible translate-x-full"}`}
-        >
-        <div className="flex items-center justify-between border-b border-[#E7EDF4] px-5 py-5">
-          <div><Image className="h-auto w-[118px]" src="/brand/geevishman-vertical.png" alt="Geevishman Group" width={333} height={264} /><p id="mobile-drawer-title" className="sr-only">Geevishman Group navigation</p></div>
+        className={`fixed inset-y-0 right-0 z-[70] flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-hidden border-l border-[#DDE7F2] bg-white shadow-[-18px_0_50px_rgba(15,43,75,0.18)] transition-transform duration-300 ease-out lg:hidden ${mobileOpen ? "translate-x-0" : "pointer-events-none invisible translate-x-full"}`}
+      >
+        <div className="flex h-9 shrink-0 items-center justify-between bg-[#0B3D91] px-4 text-[9px] font-semibold text-white/75">
+          <a className="inline-flex items-center gap-1.5" href={SITE_PHONES[0].href}><Phone className="h-3 w-3" aria-hidden="true" />{SITE_PHONES[0].label}</a>
+          <a className="inline-flex items-center gap-1.5" href={`mailto:${SITE_EMAIL}`}><Mail className="h-3 w-3" aria-hidden="true" />{SITE_EMAIL}</a>
+        </div>
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E7EDF4] px-5 py-4">
+          <div><Image className="h-auto w-[118px]" src="/brand/geevishman-vertical.png" alt={SITE_BRAND_NAME} width={333} height={264} /><p id="mobile-drawer-title" className="sr-only">{SITE_BRAND_NAME} navigation</p></div>
           <button ref={closeRef} type="button" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE6F2] text-[#0B3D91] transition hover:border-[#0B3D91] hover:bg-[#F3F7FD]" aria-label="Close navigation menu" onClick={() => closeMobileMenu(true)}><X className="h-5 w-5" aria-hidden="true" /></button>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 px-4 py-5" aria-label="Mobile navigation">
+        <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-5" aria-label="Mobile navigation">
           <Link onClick={() => closeMobileMenu(false)} className={`rounded-2xl px-4 py-3.5 text-sm font-semibold ${pathname === "/" ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} href="/">Home</Link>
           <Link onClick={() => closeMobileMenu(false)} className={`rounded-2xl px-4 py-3.5 text-sm font-semibold ${isActive("/about") ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} href="/about">About</Link>
           <button ref={mobileSectorsButtonRef} type="button" className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold ${sectorsActive ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} onClick={() => setMobileSectorsOpen((open) => !open)} aria-expanded={mobileSectorsOpen} aria-controls={mobileSectorsId}><span>Sectors</span><ChevronDown className={`h-4 w-4 transition-transform ${mobileSectorsOpen ? "rotate-180" : ""}`} aria-hidden="true" /></button>
-          <div id={mobileSectorsId} aria-hidden={!mobileSectorsOpen} className={`grid overflow-hidden rounded-2xl bg-[#F7F9FC] px-2 transition-[max-height,opacity,margin] duration-300 ${mobileSectorsOpen ? "mt-1 max-h-[700px] py-2 opacity-100" : "pointer-events-none m-0 max-h-0 py-0 opacity-0"}`}>
-            {sectors.map((sector) => { const Icon = sector.icon; return <Link onClick={() => closeMobileMenu(false)} key={sector.slug} href={`/sectors/${sector.slug}`} className="flex items-center gap-3 rounded-xl px-3 py-3 text-xs font-semibold text-[#52677D] transition hover:bg-white hover:text-[#0B3D91]"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0B3D91]"><Icon className="h-4 w-4" aria-hidden="true" /></span>{sector.name}</Link>; })}
+          <div id={mobileSectorsId} aria-hidden={!mobileSectorsOpen} className={`grid overflow-hidden rounded-2xl bg-[#F7F9FC] px-2 transition-[max-height,opacity,margin] duration-300 ${mobileSectorsOpen ? "mt-1 max-h-[780px] py-2 opacity-100" : "pointer-events-none m-0 max-h-0 py-0 opacity-0"}`}>
+            {sectorGroups.map((group) => (
+              <div key={group.title} className="px-2 py-2">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">{group.title}</p>
+                <div className="mt-2 grid grid-cols-2 gap-1">
+                  {group.slugs.map((slug) => {
+                    const sector = sectors.find((item) => item.slug === slug);
+                    if (!sector) return null;
+                    return <Link onClick={() => closeMobileMenu(false)} key={slug} href={`/sectors/${slug}`} className="truncate rounded-lg bg-white px-2.5 py-2 text-[10px] font-semibold text-[#52677D] transition hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</Link>;
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
-          <Link onClick={() => closeMobileMenu(false)} className="mt-2 flex items-center justify-between rounded-2xl border border-[#CFE0FB] bg-[#F4F8FF] px-4 py-3.5 text-sm font-bold text-[#0B3D91]" href="/sectors/it">IT Sector <span className="text-xs font-semibold text-[#7A8CA0]">Explore</span></Link>
+          <Link onClick={() => closeMobileMenu(false)} className={`rounded-2xl px-4 py-3.5 text-sm font-semibold ${isActive("/insights") ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} href="/insights">Insights</Link>
           <Link onClick={() => closeMobileMenu(false)} className="button-primary mt-3 min-h-12 w-full" href="/contact">Contact Us</Link>
+          <a href={SITE_PHONES[0].href} className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#0E9F6E] text-xs font-bold text-[#087A55]"><Phone className="h-3.5 w-3.5" aria-hidden="true" />Call {SITE_PHONES[0].label}</a>
         </nav>
-        <div className="border-t border-[#E7EDF4] px-5 py-5"><p className="text-xs leading-5 text-[#7A8CA0]">Technology, industry, education, trade, logistics, design, and infrastructure — connected through one group.</p></div>
+        <div className="shrink-0 border-t border-[#E7EDF4] px-5 py-4"><p className="text-xs leading-5 text-[#7A8CA0]">Technology, industry, education, trade, logistics, design, and infrastructure — connected through one group.</p></div>
       </div>
     </header>
   );

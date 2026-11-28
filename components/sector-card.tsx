@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Sector } from "@/lib/data";
@@ -6,7 +7,9 @@ export function SectorCard({ sector }: { sector: Sector }) {
   const Icon = sector.icon;
   return (
     <article data-cinematic-card className="surface-card card-depth shine-border group flex h-full flex-col overflow-hidden">
-      <div className="relative h-32 overflow-hidden" style={{ background: `linear-gradient(115deg, ${sector.accent} 0%, ${sector.accent}BB 100%)` }}>
+      <div className="relative h-32 overflow-hidden bg-[#EAF2FF]">
+        <Image src={sector.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} className="object-cover" />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(115deg, ${sector.accent}E6 0%, ${sector.accent}73 100%)` }} />
         <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/10" />
         <div className="absolute -bottom-10 left-12 h-28 w-28 rounded-full border-[13px] border-white/10" />
         <div className="relative z-10 flex h-full items-end justify-between p-5 text-white">
