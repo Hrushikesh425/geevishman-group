@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowUpRight, BarChart3, Bot, Cloud, Sparkles } from "lucide-react";
 
-export function HeroVisual({ image, label = "One group. Many possibilities." }: { image?: string; label?: string }) {
-  const visualImage = image ?? "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
+export function HeroVisual({ image, label = "One team. Clear next steps." }: { image?: string; label?: string }) {
+  const visualImage = image ?? "/hero/hero-background.jpg";
   const visualRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
 
@@ -52,7 +52,7 @@ export function HeroVisual({ image, label = "One group. Many possibilities." }: 
       <span className="hero-spark hero-spark-two" aria-hidden="true" />
       <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-between gap-4 pt-14">
         <div className="hero-photo relative mx-auto min-h-[220px] w-full max-w-[520px]">
-          <Image src={visualImage} alt="Abstract technology and industry visual" fill priority sizes="(max-width: 640px) 100vw, 520px" quality={75} className="object-cover" />
+          <Image src={visualImage} alt="" fill priority sizes="(max-width: 640px) 100vw, 520px" quality={75} className="object-cover" />
           <div className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-6 text-white sm:p-7">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#BEE9D7]"><Sparkles className="h-4 w-4" aria-hidden="true" /> Connected thinking, grounded execution</div>
             <p className="mt-3 max-w-[310px] text-2xl font-semibold leading-tight tracking-[-0.04em]">Ideas become impact when the right capabilities work together.</p>
@@ -63,12 +63,12 @@ export function HeroVisual({ image, label = "One group. Many possibilities." }: 
           <div className="floating-card rounded-2xl border border-white/80 bg-white/85 p-4 shadow-[0_14px_30px_rgba(15,43,75,0.1)] backdrop-blur">
             <div className="flex items-center justify-between"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E9F1FF] text-[#0B3D91]"><Bot className="h-4 w-4" aria-hidden="true" /></span><ArrowUpRight className="h-4 w-4 text-[#0E9F6E]" aria-hidden="true" /></div>
             <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.11em] text-[#7890A8]">Innovation</p>
-            <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">AI-ready</p>
+            <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">Practical</p>
           </div>
           <div className="floating-card-delayed rounded-2xl border border-white/80 bg-white/85 p-4 shadow-[0_14px_30px_rgba(15,43,75,0.1)] backdrop-blur">
             <div className="flex items-center justify-between"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E7F8F1] text-[#0E9F6E]"><BarChart3 className="h-4 w-4" aria-hidden="true" /></span><Cloud className="h-4 w-4 text-[#0B3D91]" aria-hidden="true" /></div>
             <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.11em] text-[#7890A8]">Perspective</p>
-            <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">360° view</p>
+            <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">One team</p>
           </div>
         </div>
       </div>

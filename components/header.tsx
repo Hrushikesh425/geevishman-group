@@ -5,20 +5,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
-import { sectors } from "@/lib/data";
+import { sectorGroups, sectors } from "@/lib/data";
 import { SITE_BRAND_NAME, SITE_EMAIL, SITE_PHONES } from "@/lib/site";
 
 const mobileDrawerId = "mobile-navigation-drawer";
 const mobileSectorsId = "mobile-sectors-menu";
 const desktopSectorsMenuId = "desktop-sectors-menu";
 const focusableSelector = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
-
-const sectorGroups = [
-  { title: "Technology & Creative", slugs: ["it", "graphic-design"] },
-  { title: "Industry & Infrastructure", slugs: ["printing-offset", "engineering-contracting", "infrastructure"] },
-  { title: "Education & Agriculture", slugs: ["education", "agriculture"] },
-  { title: "Trade & Logistics", slugs: ["import-export", "shipping-logistics"] },
-];
 
 export function Header() {
   const pathname = usePathname();
@@ -35,7 +28,7 @@ export function Header() {
   const mobileSectorsButtonRef = useRef<HTMLButtonElement>(null);
 
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
-  const sectorsActive = pathname.startsWith("/sectors");
+  const sectorsActive = pathname.startsWith("/services");
 
   const closeMobileMenu = (restoreFocus = true) => {
     setMobileOpen(false);
@@ -77,7 +70,7 @@ export function Header() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setMobileSectorsOpen(pathname.startsWith("/sectors"));
+    setMobileSectorsOpen(pathname.startsWith("/services"));
     closeDesktopSectors();
   }, [pathname, closeDesktopSectors]);
 
@@ -95,10 +88,42 @@ export function Header() {
   useEffect(() => {
     if (!mobileOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus());
+    const scrollY = window.scrollY;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const bodyStyle = document.body.style;
+    const previousBodyStyles = {
+      position: bodyStyle.position,
+      top: bodyStyle.top,
+      left: bodyStyle.left,
+      right: bodyStyle.right,
+      width: bodyStyle.width,
+      overflow: bodyStyle.overflow,
+      paddingRight: bodyStyle.paddingRight,
+    };
+    bodyStyle.position = "fixed";
+    bodyStyle.top = `-${scrollY}px`;
+    bodyStyle.left = "0";
+    bodyStyle.right = "0";
+    bodyStyle.width = "100%";
+    bodyStyle.overflow = "hidden";
+    bodyStyle.paddingRight = `${scrollbarWidth}px`;
 
+    return () => {
+      bodyStyle.position = previousBodyStyles.position;
+      bodyStyle.top = previousBodyStyles.top;
+      bodyStyle.left = previousBodyStyles.left;
+      bodyStyle.right = previousBodyStyles.right;
+      bodyStyle.width = previousBodyStyles.width;
+      bodyStyle.overflow = previousBodyStyles.overflow;
+      bodyStyle.paddingRight = previousBodyStyles.paddingRight;
+      window.scrollTo(0, scrollY);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus());
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -129,7 +154,6 @@ export function Header() {
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
     };
   }, [mobileOpen, mobileSectorsOpen]);
 
@@ -192,12 +216,13 @@ export function Header() {
                   }
                 }}
               >
-                Sectors
+                Services
+
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${desktopSectorsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               {desktopSectorsOpen && (
                 <>
-                  <button type="button" aria-label="Close sectors menu" className="fixed inset-x-0 bottom-0 top-[104px] z-40 cursor-default bg-[#072B67]/10" onClick={closeDesktopSectors} />
+                  <button type="button" aria-label="Close services menu" className="fixed inset-x-0 bottom-0 top-[104px] z-40 cursor-default bg-[#072B67]/10" onClick={closeDesktopSectors} />
                   <div id={desktopSectorsMenuId} className="fixed inset-x-0 top-[104px] z-50 border-b border-[#DDE7F2] bg-white shadow-[0_24px_60px_rgba(15,43,75,0.18)]" onMouseEnter={openDesktopSectors} onMouseLeave={scheduleDesktopClose}>
                     <div className="container-shell py-5">
                       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
@@ -211,7 +236,7 @@ export function Header() {
                                   if (!sector) return null;
                                   const Icon = sector.icon;
                                   return (
-                                    <Link onClick={closeDesktopSectors} key={slug} href={`/sectors/${slug}`} className="group flex items-center gap-2.5 rounded-xl px-2 py-2 transition hover:bg-white">
+                                    <Link onClick={closeDesktopSectors} key={slug} href={`/services/${slug}`} className="group flex items-center gap-2.5 rounded-xl px-2 py-2 transition hover:bg-white">
                                       <Icon className="h-3.5 w-3.5 shrink-0 text-[#0B3D91]" aria-hidden="true" />
                                       <span className="text-[11px] font-semibold text-[#52677D] transition group-hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</span>
                                     </Link>
@@ -276,11 +301,11 @@ export function Header() {
           <div><Image className="h-auto w-[118px]" src="/brand/geevishman-vertical.png" alt={SITE_BRAND_NAME} width={333} height={264} /><p id="mobile-drawer-title" className="sr-only">{SITE_BRAND_NAME} navigation</p></div>
           <button ref={closeRef} type="button" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE6F2] text-[#0B3D91] transition hover:border-[#0B3D91] hover:bg-[#F3F7FD]" aria-label="Close navigation menu" onClick={() => closeMobileMenu(true)}><X className="h-5 w-5" aria-hidden="true" /></button>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-5" aria-label="Mobile navigation">
+        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 py-5 [webkit-overflow-scrolling:touch] [touch-action:pan-y]" aria-label="Mobile navigation">
           <Link onClick={() => closeMobileMenu(false)} className={`rounded-2xl px-4 py-3.5 text-sm font-semibold ${pathname === "/" ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} href="/">Home</Link>
           <Link onClick={() => closeMobileMenu(false)} className={`rounded-2xl px-4 py-3.5 text-sm font-semibold ${isActive("/about") ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} href="/about">About</Link>
-          <button ref={mobileSectorsButtonRef} type="button" className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold ${sectorsActive ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} onClick={() => setMobileSectorsOpen((open) => !open)} aria-expanded={mobileSectorsOpen} aria-controls={mobileSectorsId}><span>Sectors</span><ChevronDown className={`h-4 w-4 transition-transform ${mobileSectorsOpen ? "rotate-180" : ""}`} aria-hidden="true" /></button>
-          <div id={mobileSectorsId} aria-hidden={!mobileSectorsOpen} className={`grid overflow-hidden rounded-2xl bg-[#F7F9FC] px-2 transition-[max-height,opacity,margin] duration-300 ${mobileSectorsOpen ? "mt-1 max-h-[780px] py-2 opacity-100" : "pointer-events-none m-0 max-h-0 py-0 opacity-0"}`}>
+          <button ref={mobileSectorsButtonRef} type="button" className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold ${sectorsActive ? "bg-[#F0F5FD] text-[#0B3D91]" : "text-[#52677D] hover:bg-[#F7F9FC]"}`} onClick={() => setMobileSectorsOpen((open) => !open)} aria-expanded={mobileSectorsOpen} aria-controls={mobileSectorsId}><span>Services</span><ChevronDown className={`h-4 w-4 transition-transform ${mobileSectorsOpen ? "rotate-180" : ""}`} aria-hidden="true" /></button>
+          <div id={mobileSectorsId} aria-hidden={!mobileSectorsOpen} className={`grid overflow-y-auto overscroll-contain rounded-2xl bg-[#F7F9FC] px-2 transition-[max-height,opacity,margin] duration-300 [webkit-overflow-scrolling:touch] ${mobileSectorsOpen ? "mt-1 max-h-[560px] py-2 opacity-100" : "pointer-events-none m-0 max-h-0 py-0 opacity-0"}`}>
             {sectorGroups.map((group) => (
               <div key={group.title} className="px-2 py-2">
                 <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">{group.title}</p>
@@ -288,7 +313,7 @@ export function Header() {
                   {group.slugs.map((slug) => {
                     const sector = sectors.find((item) => item.slug === slug);
                     if (!sector) return null;
-                    return <Link onClick={() => closeMobileMenu(false)} key={slug} href={`/sectors/${slug}`} className="truncate rounded-lg bg-white px-2.5 py-2 text-[10px] font-semibold text-[#52677D] transition hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</Link>;
+                    return <Link onClick={() => closeMobileMenu(false)} key={slug} href={`/services/${slug}`} className="truncate rounded-lg bg-white px-2.5 py-2 text-[10px] font-semibold text-[#52677D] transition hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</Link>;
                   })}
                 </div>
               </div>
@@ -298,7 +323,7 @@ export function Header() {
           <Link onClick={() => closeMobileMenu(false)} className="button-primary mt-3 min-h-12 w-full" href="/contact">Contact Us</Link>
           <a href={SITE_PHONES[0].href} className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#0E9F6E] text-xs font-bold text-[#087A55]"><Phone className="h-3.5 w-3.5" aria-hidden="true" />Call {SITE_PHONES[0].label}</a>
         </nav>
-        <div className="shrink-0 border-t border-[#E7EDF4] px-5 py-4"><p className="text-xs leading-5 text-[#7A8CA0]">Technology, industry, education, trade, logistics, design, and infrastructure — connected through one group.</p></div>
+        <div className="shrink-0 border-t border-[#E7EDF4] px-5 py-4"><p className="text-xs leading-5 text-[#7A8CA0]">Technology, industry, education, trade, logistics, design, and infrastructure â€” connected through one group.</p></div>
       </div>
     </header>
   );

@@ -13,13 +13,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const sector = getSector(params.slug);
   if (!sector) return {};
-  const canonical = `/sectors/${params.slug}`;
-  const title = `${sector.name} in ${SITE_LOCALITY} | ${SITE_BRAND_NAME}`;
-  const description = `${sector.heroDescription} Explore this sector with ${SITE_BRAND_NAME} in ${SITE_LOCALITY}, ${SITE_REGION}.`;
+  const canonical = `/services/${params.slug}`;
+  const serviceName = sector.name.replace(/\s+Sector$/, "");
+  const title = `${serviceName} Services in ${SITE_LOCALITY}`;
+  const description = `${sector.shortDescription} Based in ${SITE_LOCALITY}, ${SITE_REGION}.`;
   return {
     title,
     description,
-    keywords: [sector.name, `${sector.name} ${SITE_LOCALITY}`, `${sector.name} ${SITE_REGION}`, SITE_BRAND_NAME, sector.shortDescription],
     alternates: { canonical },
     openGraph: {
       title,
@@ -41,7 +41,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function SectorPage({ params }: { params: { slug: string } }) {
   const sector = getSector(params.slug);
   if (!sector) notFound();
-  const canonical = `/sectors/${sector.slug}`;
+  const canonical = `/services/${sector.slug}`;
   const pageUrl = `${SITE_URL}${canonical}`;
   const structuredData = {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@ export default function SectorPage({ params }: { params: { slug: string } }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Sectors", item: `${SITE_URL}/#sectors` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
           { "@type": "ListItem", position: 3, name: sector.name, item: pageUrl },
         ],
       },

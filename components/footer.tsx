@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { sectors } from "@/lib/data";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { sectorGroups, sectors } from "@/lib/data";
 import { SITE_ADDRESS, SITE_EMAIL, SITE_MAP_URL, SITE_NAME, SITE_PHONES } from "@/lib/site";
 
 export function Footer() {
@@ -13,12 +13,7 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${SITE_NAME} home`}>
               <Image className="h-auto w-[174px]" src="/brand/geevishman-horizontal.png" alt={SITE_NAME} width={556} height={205} />
             </Link>
-            <p className="mt-5 max-w-[320px] text-sm leading-6 text-[#6C7F93]">{SITE_NAME} is a diversified Indian business group building practical, future-ready value across technology, industry, communities, and commerce.</p>
-            <div className="mt-6 flex items-center gap-2">
-              <a className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE6F2] bg-white text-[#0B3D91] transition hover:-translate-y-0.5 hover:border-[#0B3D91]" href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
-              <a className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE6F2] bg-white text-[#0B3D91] transition hover:-translate-y-0.5 hover:border-[#0B3D91]" href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram className="h-4 w-4" /></a>
-              <a className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE6F2] bg-white text-[#0B3D91] transition hover:-translate-y-0.5 hover:border-[#0B3D91]" href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook className="h-4 w-4" /></a>
-            </div>
+            <p className="mt-5 max-w-[320px] text-sm leading-6 text-[#6C7F93]">{SITE_NAME} is a Thane-based business services group formed in 2026, supporting work across nine service areas.</p>
           </div>
 
           <div>
@@ -27,15 +22,19 @@ export function Footer() {
               <Link className="footer-link transition hover:text-[#0B3D91]" href="/">Home</Link>
               <Link className="footer-link transition hover:text-[#0B3D91]" href="/about">About Geevishman</Link>
               <Link className="footer-link transition hover:text-[#0B3D91]" href="/insights">Insights</Link>
-              <Link className="footer-link transition hover:text-[#0B3D91]" href="/sectors/it">IT Sector</Link>
+              <Link className="footer-link transition hover:text-[#0B3D91]" href="/services/it">IT Services</Link>
               <Link className="footer-link transition hover:text-[#0B3D91]" href="/contact">Contact Us</Link>
             </div>
           </div>
 
           <div>
-            <h2 className="text-sm font-bold text-[#102A43]">Sectors</h2>
+            <h2 className="text-sm font-bold text-[#102A43]">Services</h2>
             <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-[#6C7F93]">
-              {sectors.slice(0, 5).map((sector) => <Link key={sector.slug} className="transition hover:text-[#0B3D91]" href={`/sectors/${sector.slug}`}>{sector.name.replace(" Sector", "")}</Link>)}
+              {sectorGroups.flatMap((group) => group.slugs).map((slug) => {
+                const sector = sectors.find((item) => item.slug === slug);
+                if (!sector) return null;
+                return <Link key={sector.slug} className="transition hover:text-[#0B3D91]" href={`/services/${sector.slug}`}>{sector.name.replace(" Sector", "")}</Link>;
+              })}
             </div>
           </div>
 

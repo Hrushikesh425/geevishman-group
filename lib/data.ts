@@ -4,13 +4,10 @@ import {
   Blocks,
   Bot,
   Building2,
-  Check,
   CircleCheck,
-  Cloud,
   Code2,
   Cog,
   Cpu,
-  Database,
   Factory,
   FileCheck2,
   Globe2,
@@ -18,8 +15,6 @@ import {
   HardHat,
   Handshake,
   HeartHandshake,
-  HeartPulse,
-  House,
   Landmark,
   Layers3,
   Lightbulb,
@@ -31,13 +26,9 @@ import {
   School,
   ServerCog,
   Settings2,
-  ShieldCheck,
   ShoppingBag,
-  Smartphone,
   Sprout,
   Target,
-  TestTube2,
-  Timer,
   Truck,
   Users,
   Wrench,
@@ -75,6 +66,7 @@ export type Sector = {
   vision: string;
   mission: string;
   problems: string[];
+  problemAnswers: string[];
   services: ServiceItem[];
   audience: string[];
   process: ProcessItem[];
@@ -90,53 +82,54 @@ export const sectors: Sector[] = [
     accent: "#0B3D91",
     softAccent: "#E8F0FF",
     image: "/sector-images/it.jpg",
-    heroTitle: "AI-Powered Infrastructure & Scalable Software Solutions",
-    heroDescription: "We help businesses modernize, automate, and grow through intelligent technology, enterprise software, and digital innovation.",
+    heroTitle: "Software Development & IT Solutions for Growing Businesses",
+    heroDescription: "We help businesses plan, build, and maintain websites, applications, and practical automation.",
     vision: "To become a trusted technology partner that helps organizations become intelligent, automated, and digitally future-ready.",
     mission: "To deliver secure, scalable, and innovative AI and software solutions that solve real business problems and create measurable value.",
     problems: ["Disconnected systems and manual work", "Slow decision-making caused by scattered data", "Digital products that cannot scale with demand", "Security, reliability, and delivery uncertainty"],
+    problemAnswers: ["We map the tools and handoffs involved, then connect the systems that can be integrated without disrupting daily work.", "We start with the decisions your team needs to make, then shape reporting around those questions instead of adding more dashboards.", "We review architecture, hosting, and data flow early so the product can grow without a rebuild at the first sign of demand.", "We agree access, backup, testing, and release responsibilities before development, so reliability is planned rather than assumed."],
     services: [
       {
-        title: "Data Science & AI",
-        description: "Practical intelligence for better decisions, faster workflows, and differentiated customer experiences.",
-        bullets: ["GenAI automation, intelligent chatbots, agents, and MCP servers", "NLP, sentiment analysis, and multi-model orchestration", "N8N workflow automation and rapid AI prototyping"],
+        title: "Data & AI",
+        description: "AI and data work scoped to a specific business problem, with human review where it matters.",
+        bullets: ["Practical AI use cases such as document handling and workflow assistance", "Assistants and chatbots scoped to a defined task", "Implementation with clear review and fallback steps"],
         icon: Bot,
       },
       {
-        title: "Machine Learning / Deep Learning",
-        description: "Purpose-built models that turn operational data into measurable business outcomes.",
-        bullets: ["Supervised and unsupervised learning models", "Neural-network architecture and computer vision", "Forecasting, fine-tuning, deployment, and MLOps"],
+        title: "Machine Learning & Computer Vision",
+        description: "Models built where the available data actually supports a useful result.",
+        bullets: ["Forecasting and classification for defined decisions", "Computer vision for inspection or recognition tasks", "Model evaluation, deployment, and monitoring"],
         icon: Layers3,
       },
       {
-        title: "Analytics & Visualization",
-        description: "Clear, connected reporting for leaders and teams that need to act with confidence.",
-        bullets: ["Power BI and Tableau dashboards", "Real-time analytics and streaming pipelines", "Data warehousing, ETL, and report automation"],
+        title: "Analytics & Reporting",
+        description: "Reporting shaped around the questions your team needs to answer.",
+        bullets: ["Dashboards scoped to real decisions", "Reporting built from existing business data", "Data preparation and quality checks"],
         icon: BarChart3,
       },
       {
-        title: "IoT — Internet of Things",
-        description: "Connected systems that monitor, predict, and improve physical operations.",
-        bullets: ["Sensor integration and device management", "Edge computing and real-time processing", "Predictive maintenance and smart infrastructure"],
+        title: "IoT & Connected Operations",
+        description: "Monitoring and alerting for physical operations where the data is available.",
+        bullets: ["Sensor integration for monitored operations", "Alerting and remote visibility", "Maintenance and efficiency pilots"],
         icon: ServerCog,
       },
     ],
-    audience: ["Healthcare & Life Sciences", "Financial Services & FinTech", "Retail & E-Commerce", "Manufacturing & Industry 4.0", "Education & EdTech", "Logistics & Supply Chain", "Real Estate & PropTech", "Government & Public Sector"],
+    audience: ["Growing businesses", "Operations teams", "Service businesses", "Retail & distribution", "Education providers", "Internal IT teams"],
     process: [
-      { title: "Discovery & Strategy", description: "We understand your business, users, and technical landscape through workshops, stakeholder interviews, and competitive analysis." },
-      { title: "Design & Architecture", description: "Our UX designers and architects shape intuitive, scalable, secure systems and validate the major decisions early." },
-      { title: "Agile Development", description: "Two-week sprints, continuous delivery, demos, and retrospectives keep progress transparent and adaptable." },
-      { title: "Testing & QA", description: "Automated suites, exploratory testing, performance benchmarks, and security reviews run alongside development." },
-      { title: "Deployment & Support", description: "We provide monitored releases, zero-downtime practices, and dedicated post-launch support." },
+      { title: "Discovery & Strategy", description: "We understand the business, users, and current systems before recommending a build." },
+      { title: "Design & Architecture", description: "We agree the main technical decisions and user flows early." },
+      { title: "Development", description: "Work is delivered in short, reviewable increments with regular demos." },
+      { title: "Testing & QA", description: "We test against agreed scenarios and check performance and security basics." },
+      { title: "Deployment & Support", description: "Releases are planned with a rollback path, monitoring, and an agreed support window." },
     ],
     faqs: [
-      { question: "What industries do you specialize in?", answer: "We work across healthcare, fintech, retail, manufacturing, education, logistics, real estate, and public-sector use cases. Our teams adapt the solution to your operating context rather than forcing a one-size-fits-all product." },
-      { question: "What is your engagement model?", answer: "We support discovery engagements, fixed-scope builds, dedicated teams, and ongoing product partnerships. We recommend the model that best matches your goals, delivery risk, and internal capabilities." },
-      { question: "How do you ensure data security?", answer: "Security is designed into architecture, access controls, encryption, testing, deployment, and monitoring. We document risks early and align controls to the data sensitivity and compliance needs of the project." },
-      { question: "What technologies do you work with?", answer: "Our teams work across modern AI, cloud, frontend, backend, data, mobile, DevOps, and QA ecosystems. We select technology based on fit, maintainability, security, and total cost of ownership." },
-      { question: "How quickly can you start a project?", answer: "After an introductory conversation, we can usually schedule a discovery workshop within one to two weeks, subject to scope and team availability." },
-      { question: "Do you provide post-launch support?", answer: "Yes. We offer launch support, monitoring, maintenance, iterative improvements, and dedicated retainers so your product continues to perform as the business evolves." },
-      { question: "What makes you different from other IT service providers?", answer: "We combine AI-native thinking, full-stack engineering, product design, transparent delivery, and practical business understanding under one accountable team." },
+      { question: "What industries do you work with?", answer: "We work with growing businesses across sectors, including retail, services, education, distribution, and internal IT teams. We confirm industry-specific requirements during discovery rather than assuming them." },
+      { question: "What is your engagement model?", answer: "We discuss fixed-scope projects and ongoing support arrangements. The recommendation depends on the clarity of the requirement, the internal team, and the delivery risk." },
+      { question: "How do you approach data security?", answer: "We agree access, backup, and release responsibilities before work starts. Where a project has specific compliance needs, those are confirmed with your team and relevant advisers." },
+      { question: "What technologies do you work with?", answer: "We select technology based on fit, maintainability, and the team that will support it. Common choices include React, Next.js, Node.js, Python, and managed cloud services." },
+      { question: "How quickly can you start a project?", answer: "After an introductory conversation, we can usually schedule a discovery discussion within one to two weeks, subject to scope and availability." },
+      { question: "Do you provide post-launch support?", answer: "Yes. We offer launch support, monitoring, maintenance, and iterative improvements under an agreed support arrangement." },
+      { question: "What makes you different from other IT service providers?", answer: "We focus on small, useful builds, clear written scope, and systems that an internal team can maintain after handover." },
     ],
   },
   {
@@ -152,6 +145,7 @@ export const sectors: Sector[] = [
     vision: "To be the dependable print partner behind brands that want their physical presence to feel as thoughtful as their digital one.",
     mission: "To deliver consistent color, considered materials, and reliable production coordination at every volume.",
     problems: ["Inconsistent print quality across batches", "Delayed deliveries and fragmented vendor coordination", "Brand materials that do not feel premium", "Complex bulk-print requirements and tight timelines"],
+    problemAnswers: ["We agree colour and material references before production, check proofs at defined points, and keep specifications for repeat orders.", "We confirm quantities, finishing, and delivery dates up front, then coordinate production and dispatch in one schedule.", "We match stock, finish, and print method to the brand's positioning, and show physical proofs before the full run.", "We plan the run around the deadline, split work where useful, and flag approval or material risks before they affect dispatch."],
     services: [
       { title: "Offset & Digital Printing", description: "Sharp, consistent production for campaigns, publications, and everyday business materials.", bullets: ["Commercial offset printing", "Short-run digital printing", "Color proofing and quality checks"], icon: Printer },
       { title: "Packaging & Labels", description: "Packaging that protects products and communicates value at the point of choice.", bullets: ["Folding cartons and product labels", "Finishing, lamination, and special stocks", "Barcode and production coordination"], icon: PackageSearch },
@@ -184,6 +178,7 @@ export const sectors: Sector[] = [
     vision: "To make meaningful learning more accessible, engaging, and relevant to the world learners are preparing to enter.",
     mission: "To build education programs and platforms that support teachers, empower learners, and connect learning to opportunity.",
     problems: ["Limited access to quality learning", "Outdated teaching methods and content", "Lack of practical digital learning tools", "Low visibility into learner progress and outcomes"],
+    problemAnswers: ["We design delivery around learners' location, schedule, and device access rather than assuming classroom-only attendance.", "We review the current curriculum and teaching approach, then update the parts that no longer match how learners work.", "We introduce tools only where they solve a clear teaching or administration problem, with training for the people who will use them.", "We define a small set of progress indicators and make them visible to learners, teachers, and programme owners."],
     services: [
       { title: "Schools & Learning Centers", description: "Structured learning environments designed around strong outcomes and learner confidence.", bullets: ["Academic program support", "Learning operations and administration", "Parent and learner communication"], icon: School },
       { title: "Skill Development", description: "Practical, career-linked learning for students, professionals, and teams.", bullets: ["Industry-aligned curricula", "Trainer and mentor coordination", "Assessment and certification support"], icon: Target },
@@ -216,6 +211,7 @@ export const sectors: Sector[] = [
     vision: "To help create an agriculture ecosystem where better information, inputs, and market access translate into sustainable prosperity.",
     mission: "To support farmers and agri-businesses with dependable resources, efficient coordination, and solutions designed for local realities.",
     problems: ["Low productivity and uncertain input quality", "Unpredictable market access and pricing", "Slow technology adoption", "Inefficiency between farm, warehouse, and buyer"],
+    problemAnswers: ["We coordinate input specifications and supplier checks before the season, so quality is discussed before purchase.", "We map the likely buyers and timing for the crop, then plan aggregation and movement around that demand.", "We start with one practical use, such as traceability or demand information, and expand only when the field team can support it.", "We document handoffs between harvest, storage, and transport so responsibility and timing are clear at each stage."],
     services: [
       { title: "Agri-Input Supply", description: "Reliable access to the inputs and supplier coordination needed for productive cycles.", bullets: ["Input sourcing and coordination", "Supplier and quality checks", "Planning around crop calendars"], icon: Sprout },
       { title: "Farm & Supply-Chain Support", description: "Practical operations support from production planning to aggregation and movement.", bullets: ["Farm support and field coordination", "Warehouse and inventory support", "Traceability and logistics planning"], icon: Route },
@@ -248,6 +244,7 @@ export const sectors: Sector[] = [
     vision: "To make international trade more transparent, dependable, and accessible for growing Indian businesses.",
     mission: "To connect buyers, suppliers, and logistics partners through disciplined processes that reduce friction and protect momentum.",
     problems: ["Complex trade processes and unfamiliar requirements", "Unreliable suppliers and inconsistent communication", "Documentation delays and handoff gaps", "Limited access to relevant global markets"],
+    problemAnswers: ["We break the requirement into documents, partners, and milestones, and confirm who owns each step before movement starts.", "We qualify suppliers against agreed product and communication criteria, and keep sample and quality follow-up visible.", "We use a document checklist and confirm responsibilities early, so missing items are caught before they block dispatch.", "We assess product, route, and buyer requirements for each opportunity rather than promising a fixed list of markets."],
     services: [
       { title: "Import Sourcing", description: "Supplier discovery and coordination that keeps product, price, and quality expectations aligned.", bullets: ["Supplier identification", "Commercial coordination", "Sample and quality follow-up"], icon: Globe2 },
       { title: "Export Coordination", description: "Structured support for businesses preparing products and documentation for new markets.", bullets: ["Buyer coordination", "Export readiness support", "Shipment and milestone tracking"], icon: Handshake },
@@ -280,6 +277,7 @@ export const sectors: Sector[] = [
     vision: "To make supply chains more visible, responsive, and resilient for the businesses that keep India moving.",
     mission: "To coordinate reliable logistics journeys with practical planning, responsive communication, and continuous operational improvement.",
     problems: ["Delivery delays and unclear ownership", "Poor visibility across shipments", "High logistics costs and inefficient routes", "Warehouse handoff and inventory issues"],
+    problemAnswers: ["We assign a named coordinator for each shipment and record the milestone owner before dispatch.", "We agree which updates the customer needs, how often they are shared, and who responds when a status changes.", "We compare mode, load, and route options against the delivery promise, and explain the trade-offs before booking.", "We document receiving, storage, and dispatch steps so stock movements are confirmed rather than assumed."],
     services: [
       { title: "Freight & Transportation", description: "Movement planning that balances speed, cost, capacity, and reliability.", bullets: ["Freight coordination", "Transporter and route planning", "Milestone and exception updates"], icon: Truck },
       { title: "Warehousing & Inventory", description: "Organized storage and handoffs that keep stock moving with less friction.", bullets: ["Warehouse coordination", "Inventory support", "Dispatch and receiving workflows"], icon: PackageSearch },
@@ -312,6 +310,7 @@ export const sectors: Sector[] = [
     vision: "To help ambitious businesses express their value with clarity, warmth, and a visual identity people remember.",
     mission: "To create useful, distinctive design systems that work across digital, print, packaging, and everyday brand moments.",
     problems: ["Weak or unclear brand identity", "Inconsistent visuals across channels", "Low-quality marketing creatives", "Packaging that does not communicate value"],
+    problemAnswers: ["We clarify the audience and positioning first, then build a visual system that can be applied consistently.", "We provide a small set of rules and templates that cover the channels your team actually uses.", "We set a minimum production standard for files, formats, and approvals before campaign work begins.", "We design packaging around shelf context and product information, then check print and material constraints early."],
     services: [
       { title: "Logo & Brand Identity", description: "A confident foundation for how your business looks, sounds, and shows up.", bullets: ["Logo systems and guidelines", "Color, type, and visual language", "Brand collateral templates"], icon: Palette },
       { title: "Marketing & Social Creative", description: "Campaign-ready design that keeps attention without losing the brand thread.", bullets: ["Campaign concepts and creatives", "Social media design systems", "Presentation and sales materials"], icon: Zap },
@@ -344,6 +343,7 @@ export const sectors: Sector[] = [
     vision: "To be the execution partner clients trust when technical quality, safety, and schedule all matter.",
     mission: "To deliver well-coordinated engineering and contracting work with clear ownership, dependable workmanship, and transparent communication.",
     problems: ["Project delays and unclear execution ownership", "Poor workmanship and rework", "Safety and compliance concerns", "Coordination gaps between technical vendors"],
+    problemAnswers: ["We define work packages, interfaces, and the single owner for each decision before execution begins.", "We agree inspection points and acceptance criteria, and record corrections before the next stage starts.", "We ask for the site's safety requirements and confirm supervision, documentation, and insurance responsibilities in writing.", "We map the technical vendors and handoffs, then run a single coordination rhythm for the project."],
     services: [
       { title: "Industrial Engineering", description: "Technical planning and coordination for systems, facilities, and operating environments.", bullets: ["Engineering coordination", "Technical documentation", "Constructability and execution planning"], icon: Cog },
       { title: "Fabrication & Installation", description: "Careful build and installation for components that need to perform under pressure.", bullets: ["Fabrication coordination", "Mechanical and electrical installation", "Site quality checks"], icon: Wrench },
@@ -376,6 +376,7 @@ export const sectors: Sector[] = [
     vision: "To support infrastructure that is thoughtfully planned, responsibly delivered, and built to serve people for the long term.",
     mission: "To bring clarity, coordination, and execution discipline to construction and development programs across India.",
     problems: ["Poor planning and late scope changes", "Delayed execution and fragmented vendors", "Quality-control gaps on site", "Coordination issues across stakeholders"],
+    problemAnswers: ["We establish a delivery baseline and a written change process, so scope changes are visible before they affect the programme.", "We assign owners to interfaces and review dependencies on a fixed cadence, rather than reacting after a delay appears.", "We agree inspection and handover checkpoints, and keep records visible to the owner and site team.", "We maintain a decision log, progress report, and escalation path for every active workstream."],
     services: [
       { title: "Civil Construction Support", description: "Practical site and delivery support for civil works and development programs.", bullets: ["Execution coordination", "Site planning and supervision", "Materials and vendor coordination"], icon: Building2 },
       { title: "Project Management", description: "A clear operating rhythm for timelines, decisions, risks, and accountability.", bullets: ["Program and schedule tracking", "Stakeholder coordination", "Risk and issue management"], icon: Target },
@@ -397,13 +398,19 @@ export const sectors: Sector[] = [
   },
 ];
 
+export const sectorGroups = [
+  { title: "Technology & Creative", slugs: ["it", "graphic-design"] },
+  { title: "Printing, Engineering & Infrastructure", slugs: ["printing-offset", "engineering-contracting", "infrastructure"] },
+  { title: "Education & Agriculture", slugs: ["education", "agriculture"] },
+  { title: "Trade & Logistics", slugs: ["import-export", "shipping-logistics"] },
+];
+
+export const audienceIcons: LucideIcon[] = [Building2, Users, School, Factory, Globe2, Truck, Palette, Wrench, Landmark, ShoppingBag, HeartHandshake, Handshake];
+
 export const homeBenefits = [
-  { title: "Diversified Expertise", description: "One group with capabilities across multiple industries.", icon: Layers3 },
-  { title: "Quality-First Delivery", description: "Consistent standards across every business division.", icon: CircleCheck },
-  { title: "Technology-Driven", description: "Modern digital tools and AI-enabled solutions where relevant.", icon: Zap },
-  { title: "Customer-Centric", description: "Solutions designed around real business needs.", icon: HeartHandshake },
-  { title: "Reliable Execution", description: "Strong planning, coordination, and timely delivery.", icon: Timer },
-  { title: "Long-Term Partnership", description: "We grow with our clients, partners, and communities.", icon: Handshake },
+  { title: "One point of coordination", description: "A single team helps connect the people and partners involved in a requirement.", icon: Layers3 },
+  { title: "Clear scope before work", description: "We confirm what is included, who does it, and what happens next in writing.", icon: CircleCheck },
+  { title: "Local, practical support", description: "Based in Wagle Estate, Thane, with a focus on useful next steps rather than generic promises.", icon: MapPinned },
 ];
 
 export const groupProcess: ProcessItem[] = [
@@ -414,54 +421,22 @@ export const groupProcess: ProcessItem[] = [
   { title: "Support & Grow", description: "We provide ongoing support and continuously improve outcomes." },
 ];
 
-export const values = ["Integrity", "Innovation", "Quality", "Customer Focus", "Teamwork", "Sustainability", "Accountability"];
-
-export const leadership = [
-  { role: "Founder & Chairman", name: "Mr. Geevishman", description: "Visionary leader focused on building future-ready businesses.", icon: Landmark },
-  { role: "Managing Director", name: "Mr. Arjun Mehta", description: "Leads group strategy, operations, and business growth.", icon: Target },
-  { role: "Technology Head", name: "Mr. Rohan Shah", description: "Drives AI, software, and digital transformation initiatives.", icon: Cpu },
-  { role: "Operations Head", name: "Ms. Ananya Rao", description: "Ensures quality execution across group companies.", icon: Users },
-];
+export const values = ["Integrity", "Clarity", "Quality", "Customer Focus", "Teamwork", "Accountability"];
 
 export const whyChooseIT = [
-  { title: "AI-Native Approach", description: "Every solution is designed with AI capability from the beginning, not added later.", icon: Bot },
-  { title: "Full-Stack Mastery", description: "Frontend, backend, mobile, cloud, database, and DevOps expertise under one team.", icon: Code2 },
-  { title: "Agile & Transparent", description: "Sprint-based delivery with real-time visibility into progress.", icon: Workflow },
-  { title: "Enterprise Security", description: "Secure development practices, encryption, and secure SDLC from day one.", icon: ShieldCheck },
-  { title: "Scalable Architecture", description: "Systems designed to handle future growth without major re-engineering.", icon: Cloud },
-  { title: "Dedicated Teams", description: "Dedicated engineers, project managers, and QA specialists for each engagement.", icon: Users },
+  { title: "Practical scope", description: "We start with the problem, the users, and the constraint, then recommend the smallest useful build.", icon: Target },
+  { title: "Clear communication", description: "Decisions, risks, and next steps are written down so non-technical stakeholders can follow the work.", icon: Workflow },
+  { title: "Maintainable systems", description: "We favour clear architecture and documented handover over short-term shortcuts.", icon: Settings2 },
+  { title: "Local coordination", description: "The team is based in Thane and can meet in person when a project needs it.", icon: MapPinned },
 ];
 
-export const aiInfrastructureServices: ServiceItem[] = [
-  { title: "Data Science & AI", description: "Intelligence layers that automate work, understand language, and help teams make sharper decisions.", bullets: ["GenAI automation, intelligent chatbots, agentic applications, and MCP servers", "Natural language processing and sentiment analysis", "Multi-model orchestration using GPT, Claude, Gemini, and LLaMA", "N8N workflow automation, integrations, and rapid AI prototyping"], icon: Bot },
-  { title: "Machine Learning / Deep Learning", description: "Models engineered for prediction, recognition, optimization, and repeatable production use.", bullets: ["Supervised and unsupervised learning models", "Neural-network architecture design and training", "Computer vision and image-recognition systems", "Predictive analytics, demand forecasting, fine-tuning, deployment, and MLOps"], icon: Layers3 },
-  { title: "Analytics & Visualization", description: "A trusted view of your business, from operational signals to executive decisions.", bullets: ["Business-intelligence dashboards using Power BI and Tableau", "Real-time data analytics and streaming pipelines", "Custom report generation and automation", "Data warehousing and ETL pipeline design"], icon: BarChart3 },
-  { title: "IoT — Internet of Things", description: "Connected physical systems that sense, respond, and continuously improve operations.", bullets: ["IoT sensor integration and device management", "Edge computing and real-time processing", "Smart infrastructure and industrial automation", "Predictive maintenance and remote monitoring"], icon: ServerCog },
-];
-
-export const itSoftwareServices: ServiceItem[] = [
-  { title: "Quality Assurance & Testing", description: "Confidence at every release through a deliberate, automated quality practice.", bullets: ["Test automation using Selenium, Cypress, and Playwright", "Manual, exploratory, regression, and performance testing", "UI/UX testing, accessibility audits, and release confidence"], icon: TestTube2 },
-  { title: "Mobile Application Development", description: "Mobile products that feel native, useful, and ready for real-world adoption.", bullets: ["Native iOS and Android development", "Cross-platform development using React Native and Flutter", "Mobile UI/UX design, prototyping, App Store optimization, and launch strategy"], icon: Smartphone },
-  { title: "Enterprise Software Development", description: "Purpose-built systems for revenue, operations, learning, and customer experience.", bullets: ["Sales ERP, CRM, custom software, IVR, and POS systems", "E-commerce, marketplace, e-learning, LMS, live-streaming, and video solutions", "Billing, subscription, cloud-native SaaS, utility bill-payment, WordPress/CMS, and Windows desktop software"], icon: ServerCog },
-];
-
-export const techStack = [
-  { title: "AI & Machine Learning", items: ["OpenAI GPT-4 / Claude / Gemini", "TensorFlow / PyTorch", "LangChain / LlamaIndex", "Hugging Face", "MLflow / Weights & Biases"], icon: Bot },
-  { title: "Cloud & Infrastructure", items: ["AWS: EC2, Lambda, S3, SageMaker", "Microsoft Azure", "Google Cloud Platform", "Docker / Kubernetes", "Terraform / Pulumi"], icon: Cloud },
-  { title: "Frontend", items: ["React / Next.js", "Vue.js / Nuxt", "Flutter / React Native", "TypeScript", "Tailwind CSS"], icon: Code2 },
-  { title: "Backend", items: ["Node.js / Python / Go", "PostgreSQL / MongoDB", "Redis / Elasticsearch", "GraphQL / gRPC", "N8N / Apache Kafka"], icon: Database },
-  { title: "DevOps & Quality", items: ["GitHub Actions / GitLab CI", "Jenkins / ArgoCD", "Selenium / Cypress / Playwright", "Datadog / Grafana", "Sentry / SonarQube"], icon: Settings2 },
-];
-
-export const itIndustries = [
-  { title: "Healthcare & Life Sciences", description: "HIPAA-conscious EMR systems, AI diagnostics, telemedicine, and clinical analytics.", icon: HeartPulse },
-  { title: "Financial Services & FinTech", description: "Payments, fraud detection, regulatory workflows, and digital banking experiences.", icon: Landmark },
-  { title: "Retail & E-Commerce", description: "Omnichannel platforms, recommendations, inventory, and POS systems.", icon: ShoppingBag },
-  { title: "Manufacturing & Industry 4.0", description: "IoT-driven factories, predictive maintenance, supply-chain optimization, and digital twins.", icon: Factory },
-  { title: "Education & EdTech", description: "LMS platforms, AI tutoring, virtual classrooms, and student analytics.", icon: GraduationCap },
-  { title: "Logistics & Supply Chain", description: "Fleet management, route optimization, warehouse automation, and tracking.", icon: Route },
-  { title: "Real Estate & PropTech", description: "Property management, virtual tours, broker CRM, and investment analytics.", icon: House },
-  { title: "Government & Public Sector", description: "Citizen services, e-governance, data analytics, and digital identity systems.", icon: Building2 },
+export const itEngagements = [
+  { title: "Business websites", description: "Marketing sites, content-managed pages, and customer-facing portals.", icon: Code2 },
+  { title: "Custom web applications", description: "Internal tools, dashboards, and workflow systems built around a defined process.", icon: ServerCog },
+  { title: "Workflow automation", description: "Practical automation for repetitive data entry, approvals, and reporting steps.", icon: Workflow },
+  { title: "Reporting & dashboards", description: "Clearer views of business data for teams that need to act on it.", icon: BarChart3 },
+  { title: "Systems integration", description: "Connecting tools and data sources where the connection is useful and maintainable.", icon: Globe2 },
+  { title: "Ongoing support", description: "Fixes, monitoring, and improvements for systems already in use.", icon: Settings2 },
 ];
 
 export const itFaqs: FaqItem[] = sectors.find((sector) => sector.slug === "it")?.faqs ?? [];

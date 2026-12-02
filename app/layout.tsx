@@ -23,7 +23,7 @@ import {
   SITE_WEBSITE_ID,
 } from "@/lib/site";
 
-const title = `${SITE_BRAND_NAME} | Diversified Business Group in Thane`;
+const title = `${SITE_BRAND_NAME} | Business & Technology Services in Thane`;
 const ogImage = `${SITE_URL}/brand/geevishman-horizontal.png`;
 
 export const metadata: Metadata = {
@@ -33,17 +33,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_BRAND_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "Geevishman",
-    "Geevishman Thane",
-    "diversified business group Thane",
-    "business group Maharashtra",
-    "IT services Thane",
-    "AI infrastructure company",
-    "printing and packaging Thane",
-    "education solutions Thane",
-    "logistics and infrastructure solutions",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     title,

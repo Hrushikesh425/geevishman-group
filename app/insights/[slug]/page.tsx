@@ -7,7 +7,7 @@ import { CTABanner } from "@/components/cta-banner";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { getInsight, insights } from "@/lib/insights";
-import { SITE_LOCALITY, SITE_BRAND_NAME, SITE_ORGANIZATION_ID, SITE_URL } from "@/lib/site";
+import { SITE_BRAND_NAME, SITE_ORGANIZATION_ID, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return insights.map((insight) => ({ slug: insight.slug }));
@@ -20,7 +20,6 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: insight.title,
     description: insight.description,
-    keywords: [insight.title, insight.category, `${insight.category} ${SITE_LOCALITY}`, SITE_BRAND_NAME],
     alternates: { canonical },
     openGraph: {
       title: `${insight.title} | ${SITE_BRAND_NAME}`,
@@ -102,16 +101,16 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
           </div>
           <Reveal>
             <div className="mt-10 rounded-[28px] border border-[#DCE7F3] bg-[#F8FAFC] p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">Related sector</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">Related service</p>
               <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div><h2 className="text-xl font-bold tracking-[-0.03em] text-[#102A43]">{insight.sectorName}</h2><p className="mt-2 text-sm leading-6 text-[#6C7F93]">Explore the capabilities, process, and FAQs behind this topic.</p></div>
-                <Link href={`/sectors/${insight.sectorSlug}`} className="button-primary shrink-0">Explore sector <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href={`/services/${insight.sectorSlug}`} className="button-primary shrink-0">Explore service <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
-      <CTABanner title="Ready to turn this into a plan?" description="Tell us your goal and we will help identify the right sector, scope, and next step." buttonLabel="Contact Us" />
+      <CTABanner title="Ready to turn this into a plan?" description="Tell us your goal and we will help identify the right service, scope, and next step." buttonLabel="Contact Us" />
     </>
   );
 }

@@ -9,16 +9,30 @@ export function ProcessScrollStory({ steps }: { steps: ProcessItem[] }) {
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      const index = stepRefs.current.findIndex((element) => element === visible.target);
-      if (index >= 0) setActiveIndex(index);
-    }, { rootMargin: "-20% 0px -48% 0px", threshold: [0.2, 0.5, 0.8] });
+    let frame = 0;
 
-    stepRefs.current.forEach((element) => element && observer.observe(element));
-    return () => observer.disconnect();
+    const updateActiveStep = () => {
+      frame = 0;
+      const anchor = window.innerHeight * 0.42;
+      let nextIndex = 0;
+      stepRefs.current.forEach((element, index) => {
+        if (element && element.getBoundingClientRect().top <= anchor) nextIndex = index;
+      });
+      setActiveIndex(nextIndex);
+    };
+
+    const scheduleUpdate = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(updateActiveStep);
+    };
+
+    updateActiveStep();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, [steps.length]);
 
   const activeStep = steps[activeIndex] ?? steps[0];

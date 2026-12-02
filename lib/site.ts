@@ -6,7 +6,7 @@ export const SITE_LEGAL_NAME = "Geevishman LLP";
 export const SITE_ALT_NAMES = ["Geevishman"];
 
 export const SITE_DESCRIPTION =
-  "Geevishman is a diversified business group in Thane, Maharashtra, delivering technology, printing, education, agriculture, trade, logistics, engineering, infrastructure, and creative solutions.";
+  "Geevishman LLP is a Thane-based business services group formed in 2026, supporting nine service areas from technology to infrastructure.";
 
 export const SITE_ADDRESS =
   "305,One Wagle, 3rd floor Plot number B-69,Road number 16,Wagle Estate,Thane 400604";

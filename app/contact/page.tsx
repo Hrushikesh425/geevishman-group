@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { FAQAccordion } from "@/components/faq";
 import { JsonLd, type BreadcrumbItem } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -26,11 +27,11 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Contact ${SITE_BRAND_NAME} | Thane, Maharashtra`,
-  description: `Contact ${SITE_BRAND_NAME} at ${SITE_ADDRESS}. Call, email, or send an enquiry about technology, printing, education, agriculture, trade, logistics, engineering, and infrastructure.`,
+  title: `Contact Us | Thane, Maharashtra`,
+  description: `Contact ${SITE_BRAND_NAME} at ${SITE_ADDRESS}. Call, email, or send an enquiry about technology, printing, education, agriculture, trade, logistics, engineering, infrastructure, and design.`,
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: `Contact ${SITE_BRAND_NAME} | Thane, Maharashtra`,
+    title: `Contact Us | Thane, Maharashtra`,
     description: `Head office in ${SITE_LOCALITY}, ${SITE_REGION}. Call ${SITE_PHONES[0].label} or email ${SITE_EMAIL}.`,
     url: "/contact",
   },
@@ -52,7 +53,7 @@ export default function ContactPage() {
       answer: `You can call ${SITE_PHONES.map((phone) => phone.label).join(", ")} or email ${SITE_EMAIL}. You can also use the enquiry form on this page.`,
     },
     {
-      question: "Which sectors can I ask about?",
+      question: "Which services can I ask about?",
       answer: `You can ask about ${sectors.map((sector) => sector.name).join(", ")}.`,
     },
     {
@@ -136,9 +137,16 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section className="section-pad bg-[#F8FAFC]">
+        <div className="container-shell grid gap-10 lg:grid-cols-[.74fr_1.26fr] lg:items-start">
+          <Reveal><SectionHeading eyebrow="Frequently Asked Questions" title="Questions before you get in touch." description="A few practical answers about contacting us, location, and the work we can discuss." /></Reveal>
+          <Reveal delay={1}><FAQAccordion items={faqs} /></Reveal>
+        </div>
+      </section>
+
       <section className="section-pad bg-[#F8FAFC]"><div className="container-shell"><Reveal><SectionHeading eyebrow="Find Us" title={`${SITE_LOCALITY}, ${SITE_REGION} — connected to everywhere.`} description="Use the map as a starting point for our head office location. We look forward to meeting you." /></Reveal><Reveal delay={1}><div className="map-frame mt-8"><iframe title={`${SITE_BRAND_NAME} head office in ${SITE_LOCALITY}, ${SITE_REGION}`} src={SITE_EMBED_MAP_URL} className="h-full min-h-[320px] w-full border-0" loading="lazy" /></div></Reveal></div></section>
 
-      <section className="section-pad bg-white"><div className="container-shell"><Reveal><SectionHeading eyebrow="Quick Sector Links" title="Not sure where to start? Browse by need." description="Take a look at the division closest to your requirement, then come back when you are ready to talk." align="center" /></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sectors.map((sector, index) => { const Icon = sector.icon; return <Reveal key={sector.slug} delay={(index % 3) as 0 | 1 | 2}><Link href={`/sectors/${sector.slug}`} className="group flex items-center justify-between rounded-2xl border border-[#E1E8F0] bg-[#FBFCFE] p-4 transition hover:-translate-y-0.5 hover:border-[#BCD1ED] hover:bg-white hover:shadow-[0_10px_22px_rgba(15,43,75,0.06)]"><span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FE] text-[#0B3D91]"><Icon className="h-4 w-4" aria-hidden="true" /></span><span className="text-sm font-bold text-[#102A43]">{sector.name}</span></span><ArrowRight className="h-4 w-4 text-[#8DA0B5] transition group-hover:translate-x-1 group-hover:text-[#0B3D91]" aria-hidden="true" /></Link></Reveal>})}</div></div></section>
+      <section className="section-pad bg-white"><div className="container-shell"><Reveal><SectionHeading eyebrow="Quick Service Links" title="Not sure where to start? Browse by need." description="Take a look at the service closest to your requirement, then come back when you are ready to talk." align="center" /></Reveal><div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sectors.map((sector, index) => { const Icon = sector.icon; return <Reveal key={sector.slug} delay={(index % 3) as 0 | 1 | 2}><Link href={`/services/${sector.slug}`} className="group flex items-center justify-between rounded-2xl border border-[#E1E8F0] bg-[#FBFCFE] p-4 transition hover:-translate-y-0.5 hover:border-[#BCD1ED] hover:bg-white hover:shadow-[0_10px_22px_rgba(15,43,75,0.06)]"><span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FE] text-[#0B3D91]"><Icon className="h-4 w-4" aria-hidden="true" /></span><span className="text-sm font-bold text-[#102A43]">{sector.name}</span></span><ArrowRight className="h-4 w-4 text-[#8DA0B5] transition group-hover:translate-x-1 group-hover:text-[#0B3D91]" aria-hidden="true" /></Link></Reveal>})}</div></div></section>
     </>
   );
 }

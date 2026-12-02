@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Practical guides on business planning, technology, printing, education, and sector decision-making from ${SITE_BRAND_NAME} in Thane.`,
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: `Insights | ${SITE_BRAND_NAME}`,
+  title: "Insights",
     description: `Practical guides on business planning, technology, printing, education, and sector decision-making from ${SITE_BRAND_NAME} in Thane.`,
     url: "/insights",
   },
