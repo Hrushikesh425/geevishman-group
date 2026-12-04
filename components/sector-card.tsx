@@ -19,8 +19,8 @@ export function SectorCard({ sector }: { sector: Sector }) {
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-lg font-bold tracking-[-0.03em] text-[#102A43]">{sector.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-6 text-[#6C7F93]">{sector.shortDescription}</p>
-            <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#0B3D91]" href={`/services/${sector.slug}`}>Explore Service <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
+        <p className="mt-2 flex-1 text-sm leading-6 text-[#52677D]">{sector.shortDescription}</p>
+            <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#0B3D91]" href={`/services/${sector.slug}`}>Explore service <span className="sr-only">for {sector.name.replace(" Sector", "")}</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>
       </div>
     </article>
   );

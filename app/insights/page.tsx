@@ -63,12 +63,12 @@ export default function InsightsPage() {
                     <Image src={insight.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0E9F6E]">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#08734F]">
                       <span>{insight.category}</span>
-                      <span className="inline-flex items-center gap-1 text-[#7A8CA0]"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{insight.readTime}</span>
+                      <span className="inline-flex items-center gap-1 text-[#52677D]"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{insight.readTime}</span>
                     </div>
                     <h2 className="mt-4 text-xl font-bold leading-7 tracking-[-0.03em] text-[#102A43]">{insight.title}</h2>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-[#6C7F93]">{insight.description}</p>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-[#52677D]">{insight.description}</p>
                     <Link href={`/insights/${insight.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0B3D91]">Read article <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                   </div>
                 </article>

@@ -222,14 +222,14 @@ export function Header() {
               </button>
               {desktopSectorsOpen && (
                 <>
-                  <button type="button" aria-label="Close services menu" className="fixed inset-x-0 bottom-0 top-[104px] z-40 cursor-default bg-[#072B67]/10" onClick={closeDesktopSectors} />
+                  <button type="button" tabIndex={-1} aria-label="Close services menu" className="fixed inset-x-0 bottom-0 top-[104px] z-40 cursor-default bg-[#072B67]/10" onClick={closeDesktopSectors} />
                   <div id={desktopSectorsMenuId} className="fixed inset-x-0 top-[104px] z-50 border-b border-[#DDE7F2] bg-white shadow-[0_24px_60px_rgba(15,43,75,0.18)]" onMouseEnter={openDesktopSectors} onMouseLeave={scheduleDesktopClose}>
                     <div className="container-shell py-5">
                       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                           {sectorGroups.map((group) => (
                             <div key={group.title} className="rounded-2xl border border-[#E1E8F0] bg-[#F8FAFC] p-4">
-                              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">{group.title}</p>
+                              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#08734F]">{group.title}</p>
                               <div className="mt-3 space-y-1">
                                 {group.slugs.map((slug) => {
                                   const sector = sectors.find((item) => item.slug === slug);
@@ -254,7 +254,7 @@ export function Header() {
                         </div>
                       </div>
                       <div className="mt-4 flex items-center justify-between border-t border-[#E7EDF4] pt-3">
-                        <span className="text-[11px] font-semibold text-[#7A8CA0]">Explore all divisions</span>
+                        <span className="text-[11px] font-semibold text-[#52677D]">Explore all divisions</span>
                         <Link onClick={closeDesktopSectors} href="/contact" className="inline-flex items-center gap-2 text-[11px] font-bold text-[#0B3D91]">Need guidance? Talk to us <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
                       </div>
                     </div>
@@ -282,7 +282,7 @@ export function Header() {
         </div>
       </div>
 
-      {mobileOpen && <button type="button" className="fixed inset-0 z-[60] cursor-default bg-[#072B67]/25 backdrop-blur-[2px] lg:hidden" aria-label="Close navigation menu" onClick={() => closeMobileMenu(true)} />}
+      {mobileOpen && <button type="button" tabIndex={-1} className="fixed inset-0 z-[60] cursor-default bg-[#072B67]/25 backdrop-blur-[2px] lg:hidden" aria-label="Close navigation menu" onClick={() => closeMobileMenu(true)} />}
 
       <div
         id={mobileDrawerId}
@@ -293,7 +293,7 @@ export function Header() {
         aria-hidden={!mobileOpen}
         className={`fixed inset-y-0 right-0 z-[70] flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-hidden border-l border-[#DDE7F2] bg-white shadow-[-18px_0_50px_rgba(15,43,75,0.18)] transition-transform duration-300 ease-out lg:hidden ${mobileOpen ? "translate-x-0" : "pointer-events-none invisible translate-x-full"}`}
       >
-        <div className="flex h-9 shrink-0 items-center justify-between bg-[#0B3D91] px-4 text-[9px] font-semibold text-white/75">
+        <div className="flex h-9 shrink-0 items-center justify-between bg-[#0B3D91] px-4 text-[10px] font-semibold text-white/75">
           <a className="inline-flex items-center gap-1.5" href={SITE_PHONES[0].href}><Phone className="h-3 w-3" aria-hidden="true" />{SITE_PHONES[0].label}</a>
           <a className="inline-flex items-center gap-1.5" href={`mailto:${SITE_EMAIL}`}><Mail className="h-3 w-3" aria-hidden="true" />{SITE_EMAIL}</a>
         </div>
@@ -308,12 +308,12 @@ export function Header() {
           <div id={mobileSectorsId} aria-hidden={!mobileSectorsOpen} className={`grid overflow-y-auto overscroll-contain rounded-2xl bg-[#F7F9FC] px-2 transition-[max-height,opacity,margin] duration-300 [webkit-overflow-scrolling:touch] ${mobileSectorsOpen ? "mt-1 max-h-[560px] py-2 opacity-100" : "pointer-events-none m-0 max-h-0 py-0 opacity-0"}`}>
             {sectorGroups.map((group) => (
               <div key={group.title} className="px-2 py-2">
-                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">{group.title}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#08734F]">{group.title}</p>
                 <div className="mt-2 grid grid-cols-2 gap-1">
                   {group.slugs.map((slug) => {
                     const sector = sectors.find((item) => item.slug === slug);
                     if (!sector) return null;
-                    return <Link onClick={() => closeMobileMenu(false)} key={slug} href={`/services/${slug}`} className="truncate rounded-lg bg-white px-2.5 py-2 text-[10px] font-semibold text-[#52677D] transition hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</Link>;
+                    return <Link onClick={() => closeMobileMenu(false)} key={slug} href={`/services/${slug}`} className="truncate rounded-lg bg-white px-2.5 py-2.5 text-[11px] font-semibold text-[#52677D] transition hover:text-[#0B3D91]">{sector.name.replace(" Sector", "")}</Link>;
                   })}
                 </div>
               </div>
@@ -323,7 +323,7 @@ export function Header() {
           <Link onClick={() => closeMobileMenu(false)} className="button-primary mt-3 min-h-12 w-full" href="/contact">Contact Us</Link>
           <a href={SITE_PHONES[0].href} className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#0E9F6E] text-xs font-bold text-[#087A55]"><Phone className="h-3.5 w-3.5" aria-hidden="true" />Call {SITE_PHONES[0].label}</a>
         </nav>
-        <div className="shrink-0 border-t border-[#E7EDF4] px-5 py-4"><p className="text-xs leading-5 text-[#7A8CA0]">Technology, industry, education, trade, logistics, design, and infrastructure â€” connected through one group.</p></div>
+        <div className="shrink-0 border-t border-[#E7EDF4] px-5 py-4"><p className="text-sm leading-6 text-[#52677D]">Technology, industry, education, trade, logistics, design, and infrastructure &mdash; connected through one group.</p></div>
       </div>
     </header>
   );

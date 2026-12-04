@@ -22,7 +22,7 @@ export default function TermsPage() {
         <div className="container-shell max-w-[860px]">
           <span className="eyebrow eyebrow-green">Legal</span>
           <h1 className="heading-display mt-5 text-5xl">Terms of Use</h1>
-          <p className="mt-5 text-base leading-8 text-[#6C7F93]">
+          <p className="mt-5 text-base leading-8 text-[#52677D]">
             These terms govern your use of the {SITE_BRAND_NAME} website. By using the site, you accept these terms. If you do not agree, please do not use the site.
           </p>
           <div className="mt-10 space-y-8 text-sm leading-7 text-[#52677D]">
@@ -81,7 +81,7 @@ export default function TermsPage() {
               </p>
             </div>
           </div>
-          <p className="mt-10 text-xs leading-6 text-[#7A8CA0]">
+          <p className="mt-10 text-xs leading-6 text-[#52677D]">
             These terms are an interim website policy and should be reviewed by a qualified legal adviser before reliance in a specific matter.
           </p>
         </div>

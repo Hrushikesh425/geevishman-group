@@ -103,13 +103,14 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body>
+        <a className="skip-link" href="#main">Skip to main content</a>
         <JsonLd data={structuredData} />
         <CinematicMotion>
           <ScrollProgress />
           <Header />
-          <main>{children}</main>
+          <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </CinematicMotion>
       </body>

@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
   "Geevishman LLP is a Thane-based business services group formed in 2026, supporting nine service areas from technology to infrastructure.";
 
 export const SITE_ADDRESS =
-  "305,One Wagle, 3rd floor Plot number B-69,Road number 16,Wagle Estate,Thane 400604";
+  "305, One Wagle, 3rd floor, Plot number B-69, Road number 16, Wagle Estate, Thane 400604";
 export const SITE_STREET_ADDRESS = "305, One Wagle, 3rd floor Plot number B-69, Road number 16, Wagle Estate";
 export const SITE_LOCALITY = "Thane";
 export const SITE_REGION = "Maharashtra";

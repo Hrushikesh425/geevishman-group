@@ -66,6 +66,7 @@ export function CinematicMotion({ children }: { children: React.ReactNode }) {
     if (!showPreloader) return;
     let disposed = false;
     let timeline: ReturnType<typeof import("gsap").default.timeline> | null = null;
+    const fallback = window.setTimeout(() => setShowPreloader(false), 1500);
 
     void (async () => {
       const { default: gsap } = await import("gsap");
@@ -75,13 +76,14 @@ export function CinematicMotion({ children }: { children: React.ReactNode }) {
       const logo = preloader.querySelector<HTMLElement>("[data-preloader-logo]");
       const progress = preloader.querySelector<HTMLElement>("[data-preloader-progress]");
       timeline = gsap.timeline({ delay: 0.05, onComplete: () => setShowPreloader(false) });
-      timeline.fromTo(logo, { y: 20, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" });
-      timeline.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "power2.inOut" }, "-=0.2");
-      timeline.to(preloader, { yPercent: -100, duration: 0.72, ease: "power4.inOut" }, "+=0.14");
+      timeline.fromTo(logo, { y: 16, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" });
+      timeline.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, "-=0.16");
+      timeline.to(preloader, { yPercent: -100, duration: 0.46, ease: "power4.inOut" }, "+=0.06");
     })();
 
     return () => {
       disposed = true;
+      window.clearTimeout(fallback);
       timeline?.kill();
     };
   }, [showPreloader]);

@@ -17,7 +17,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
               <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${open ? "bg-[#0B3D91] text-white" : "bg-[#F0F5FD] text-[#0B3D91]"}`}><ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" /></span>
             </button>
             <div id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`} className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-              <div className="overflow-hidden"><p className="max-w-[850px] pb-5 pr-10 text-sm leading-7 text-[#6C7F93]">{item.answer}</p></div>
+              <div className="overflow-hidden"><p className="max-w-[850px] pb-5 pr-10 text-sm leading-7 text-[#52677D]">{item.answer}</p></div>
             </div>
           </div>
         );

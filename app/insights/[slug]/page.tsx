@@ -78,10 +78,10 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
       <section className="section-pad bg-white">
         <div className="container-shell max-w-[900px]">
           <Link href="/insights" className="inline-flex items-center gap-2 text-sm font-bold text-[#0B3D91]">Back to Insights <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" /></Link>
-          <div className="mt-8 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0E9F6E]">
+          <div className="mt-8 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#08734F]">
             <span>{insight.category}</span>
-            <span className="inline-flex items-center gap-1 text-[#7A8CA0]"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{insight.readTime}</span>
-            <time className="text-[#7A8CA0]" dateTime={insight.updatedAt}>Updated {new Date(`${insight.updatedAt}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
+            <span className="inline-flex items-center gap-1 text-[#52677D]"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{insight.readTime}</span>
+            <time className="text-[#52677D]" dateTime={insight.updatedAt}>Updated {new Date(`${insight.updatedAt}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
           </div>
           <h1 data-cinematic-hero-heading className="heading-display mt-5 text-4xl leading-[1.06] sm:text-5xl">{insight.title}</h1>
           <p className="body-lead mt-6">{insight.intro}</p>
@@ -101,9 +101,9 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
           </div>
           <Reveal>
             <div className="mt-10 rounded-[28px] border border-[#DCE7F3] bg-[#F8FAFC] p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0E9F6E]">Related service</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#08734F]">Related service</p>
               <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 className="text-xl font-bold tracking-[-0.03em] text-[#102A43]">{insight.sectorName}</h2><p className="mt-2 text-sm leading-6 text-[#6C7F93]">Explore the capabilities, process, and FAQs behind this topic.</p></div>
+                <div><h2 className="text-xl font-bold tracking-[-0.03em] text-[#102A43]">{insight.sectorName}</h2><p className="mt-2 text-sm leading-6 text-[#52677D]">Explore the capabilities, process, and FAQs behind this topic.</p></div>
                 <Link href={`/services/${insight.sectorSlug}`} className="button-primary shrink-0">Explore service <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </div>

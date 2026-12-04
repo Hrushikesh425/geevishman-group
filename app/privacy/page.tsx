@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <div className="container-shell max-w-[860px]">
           <span className="eyebrow eyebrow-green">Legal</span>
           <h1 className="heading-display mt-5 text-5xl">Privacy Policy</h1>
-          <p className="mt-5 text-base leading-8 text-[#6C7F93]">
+          <p className="mt-5 text-base leading-8 text-[#52677D]">
             This policy explains how {SITE_BRAND_NAME} handles personal information collected through this website. It is an interim policy, written with reference to the Digital Personal Data Protection Act, 2023, and will be reviewed as our processes and the applicable law develop.
           </p>
           <div className="mt-10 space-y-8 text-sm leading-7 text-[#52677D]">

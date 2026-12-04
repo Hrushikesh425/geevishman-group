@@ -17,7 +17,7 @@ export function SectorPageSections({ sector }: { sector: Sector }) {
               <article key={problem} className="rounded-[24px] border border-[#DDE7F2] bg-white p-6 shadow-[0_8px_24px_rgba(15,43,75,0.05)]">
                 <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#A0AFBF]">Challenge {String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl font-bold tracking-[-.04em] text-[#102A43]">{problem}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#6C7F93]">{sector.problemAnswers[index]}</p>
+                <p className="mt-3 text-sm leading-6 text-[#52677D]">{sector.problemAnswers[index]}</p>
               </article>
             ))}
           </div>
@@ -54,7 +54,7 @@ export function SectorPageSections({ sector }: { sector: Sector }) {
         <div className="container-shell">
           <SectionHeading eyebrow="How We Work" title="A clear path from opportunity to outcome." description="We keep the process practical, visible, and accountable so every partner knows what happens next." align="center" />
           <div className="mx-auto mt-10 max-w-[900px] space-y-3">
-            {sector.process.map((step, index) => <article key={step.title} className="grid gap-4 rounded-[22px] border border-[#E1E8F0] bg-[#FBFCFE] p-5 sm:grid-cols-[72px_220px_1fr] sm:items-start sm:gap-5 sm:p-6"><span className="text-2xl font-bold tracking-[-0.05em]" style={{ color: sector.accent }}>{String(index + 1).padStart(2, "0")}</span><h3 className="text-lg font-bold tracking-[-0.03em] text-[#102A43]">{step.title}</h3><p className="text-sm leading-6 text-[#6C7F93]">{step.description}</p></article>)}
+            {sector.process.map((step, index) => <article key={step.title} className="grid gap-4 rounded-[22px] border border-[#E1E8F0] bg-[#FBFCFE] p-5 sm:grid-cols-[72px_220px_1fr] sm:items-start sm:gap-5 sm:p-6"><span className="text-2xl font-bold tracking-[-0.05em]" style={{ color: sector.accent }}>{String(index + 1).padStart(2, "0")}</span><h3 className="text-lg font-bold tracking-[-0.03em] text-[#102A43]">{step.title}</h3><p className="text-sm leading-6 text-[#52677D]">{step.description}</p></article>)}
           </div>
         </div>
       </section>
