@@ -40,7 +40,7 @@ export function HeroVisual({ image, label = "One team. Clear next steps." }: { i
 
   return (
     <div ref={visualRef} className="hero-visual hero-tilt p-3 sm:p-4 lg:p-5" onPointerMove={handlePointerMove} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
-      <div className="absolute left-6 top-6 z-10 flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B3D91] shadow-sm backdrop-blur sm:left-8 sm:top-8">
+      <div className="absolute left-6 top-6 z-10 flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#0B3D91] shadow-sm backdrop-blur sm:left-8 sm:top-8">
         <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-[#0E9F6E]" /> {label}
       </div>
       <div className="orbit-ring orbit-ring-one" aria-hidden="true" />
@@ -62,12 +62,12 @@ export function HeroVisual({ image, label = "One team. Clear next steps." }: { i
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <div className="floating-card rounded-2xl border border-white/80 bg-white/85 p-4 shadow-[0_14px_30px_rgba(15,43,75,0.1)] backdrop-blur">
             <div className="flex items-center justify-between"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E9F1FF] text-[#0B3D91]"><Bot className="h-4 w-4" aria-hidden="true" /></span><ArrowUpRight className="h-4 w-4 text-[#08734F]" aria-hidden="true" /></div>
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.11em] text-[#52677D]">Innovation</p>
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.11em] text-[#52677D]">Innovation</p>
             <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">Practical</p>
           </div>
           <div className="floating-card-delayed rounded-2xl border border-white/80 bg-white/85 p-4 shadow-[0_14px_30px_rgba(15,43,75,0.1)] backdrop-blur">
             <div className="flex items-center justify-between"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E7F8F1] text-[#08734F]"><BarChart3 className="h-4 w-4" aria-hidden="true" /></span><Cloud className="h-4 w-4 text-[#0B3D91]" aria-hidden="true" /></div>
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.11em] text-[#52677D]">Perspective</p>
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.11em] text-[#52677D]">Perspective</p>
             <p className="mt-1 text-lg font-bold tracking-[-0.03em] text-[#102A43]">One team</p>
           </div>
         </div>

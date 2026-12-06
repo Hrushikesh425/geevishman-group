@@ -15,7 +15,7 @@ export function SectorPageSections({ sector }: { sector: Sector }) {
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {sector.problems.map((problem, index) => (
               <article key={problem} className="rounded-[24px] border border-[#DDE7F2] bg-white p-6 shadow-[0_8px_24px_rgba(15,43,75,0.05)]">
-                <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#A0AFBF]">Challenge {String(index + 1).padStart(2, "0")}</span>
+                <span className="text-[12px] font-bold uppercase tracking-[.15em] text-[#52677D]">Challenge {String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl font-bold tracking-[-.04em] text-[#102A43]">{problem}</h3>
                 <p className="mt-3 text-sm leading-6 text-[#52677D]">{sector.problemAnswers[index]}</p>
               </article>
@@ -44,7 +44,7 @@ export function SectorPageSections({ sector }: { sector: Sector }) {
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {sector.audience.map((audience, index) => {
               const Icon = audienceIcons[index % audienceIcons.length];
-              return <div key={audience} className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white p-4 text-sm font-bold text-[#52677D] shadow-[0_8px_24px_rgba(15,43,75,0.04)]"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: sector.accent }}><Icon className="h-4 w-4" aria-hidden="true" /></span><span>{audience}</span><span className="ml-auto text-[10px] text-[#A0AFBF]">{String(index + 1).padStart(2, "0")}</span></div>;
+              return <div key={audience} className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white p-4 text-sm font-bold text-[#52677D] shadow-[0_8px_24px_rgba(15,43,75,0.04)]"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: sector.accent }}><Icon className="h-4 w-4" aria-hidden="true" /></span><span>{audience}</span><span className="ml-auto text-[12px] font-semibold text-[#52677D]">{String(index + 1).padStart(2, "0")}</span></div>;
             })}
           </div>
         </div>

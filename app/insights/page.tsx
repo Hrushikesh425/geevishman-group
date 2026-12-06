@@ -10,11 +10,11 @@ import { insights } from "@/lib/insights";
 import { SITE_BRAND_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Insights | ${SITE_BRAND_NAME}`,
+  title: "Insights",
   description: `Practical guides on business planning, technology, printing, education, and sector decision-making from ${SITE_BRAND_NAME} in Thane.`,
   alternates: { canonical: "/insights" },
   openGraph: {
-  title: "Insights",
+    title: "Insights",
     description: `Practical guides on business planning, technology, printing, education, and sector decision-making from ${SITE_BRAND_NAME} in Thane.`,
     url: "/insights",
   },

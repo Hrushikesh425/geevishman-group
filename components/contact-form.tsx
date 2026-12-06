@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { sectors } from "@/lib/data";
+import { SITE_EMAIL, SITE_PHONES } from "@/lib/site";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_CONNECTED = Boolean(process.env.NEXT_PUBLIC_WEB3FORMS_KEY);
 
 type FieldName = "fullName" | "email" | "phone" | "company" | "sector" | "budget" | "message";
 type FormValues = Record<FieldName, string>;
@@ -171,6 +173,12 @@ export function ContactForm() {
 
   return (
     <form aria-busy={sending} className="scroll-mt-32 rounded-[28px] border border-[#DDE7F2] bg-white p-5 shadow-[0_10px_34px_rgba(15,43,75,0.07)] sm:p-7" onSubmit={handleSubmit} noValidate>
+      {!FORM_CONNECTED && (
+        <div role="note" className="mb-6 rounded-2xl border border-[#F5D9A8] bg-[#FFF9ED] p-4">
+          <p className="text-sm font-bold text-[#7A4B00]">Online enquiry is temporarily unavailable.</p>
+          <p className="mt-1 text-xs leading-5 text-[#7A4B00]">Please call <a className="font-semibold underline" href={SITE_PHONES[0].href}>{SITE_PHONES[0].label}</a> or email <a className="font-semibold underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>. You can still use this form once the connection is restored.</p>
+        </div>
+      )}
       {Object.keys(errors).length > 0 && (
         <div ref={errorSummaryRef} role="alert" tabIndex={-1} className="mb-6 scroll-mt-32 rounded-2xl border border-[#F0C7C3] bg-[#FFF5F4] p-4 outline-none">
           <p className="text-sm font-bold text-[#9B2C24]">Please correct the highlighted fields.</p>

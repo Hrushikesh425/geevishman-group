@@ -10,7 +10,7 @@ export const SITE_DESCRIPTION =
 
 export const SITE_ADDRESS =
   "305, One Wagle, 3rd floor, Plot number B-69, Road number 16, Wagle Estate, Thane 400604";
-export const SITE_STREET_ADDRESS = "305, One Wagle, 3rd floor Plot number B-69, Road number 16, Wagle Estate";
+export const SITE_STREET_ADDRESS = "305, One Wagle, 3rd floor, Plot number B-69, Road number 16, Wagle Estate";
 export const SITE_LOCALITY = "Thane";
 export const SITE_REGION = "Maharashtra";
 export const SITE_POSTAL_CODE = "400604";

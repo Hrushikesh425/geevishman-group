@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -25,6 +26,7 @@ import {
 
 const title = `${SITE_BRAND_NAME} | Business & Technology Services in Thane`;
 const ogImage = `${SITE_URL}/brand/geevishman-horizontal.png`;
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -104,7 +106,7 @@ const structuredData = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN">
-      <body>
+      <body className={inter.variable}>
         <a className="skip-link" href="#main">Skip to main content</a>
         <JsonLd data={structuredData} />
         <CinematicMotion>

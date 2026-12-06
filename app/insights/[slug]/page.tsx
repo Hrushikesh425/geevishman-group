@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: insight.description,
     alternates: { canonical },
     openGraph: {
-      title: `${insight.title} | ${SITE_BRAND_NAME}`,
+      title: insight.title,
       description: insight.description,
       url: canonical,
       type: "article",
@@ -34,7 +34,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     },
     twitter: {
       card: "summary_large_image",
-      title: `${insight.title} | ${SITE_BRAND_NAME}`,
+      title: insight.title,
       description: insight.description,
       images: [insight.image],
     },

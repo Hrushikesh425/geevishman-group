@@ -8,7 +8,7 @@ export function ServiceCard({ service, compact = false }: { service: ServiceItem
     <article className="surface-card group flex h-full flex-col p-4 sm:p-5">
       <div className="flex items-start justify-between gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF4FE] text-[#0B3D91]"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-        <span className="rounded-full bg-[#EEF4FE] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B3D91]">Capability</span>
+        <span className="rounded-full bg-[#EEF4FE] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#0B3D91]">Capability</span>
       </div>
       <h3 className="mt-4 text-xl font-bold tracking-[-0.04em] text-[#102A43]">{service.title}</h3>
       <p className="mt-2 text-sm leading-6 text-[#52677D]">{service.description}</p>

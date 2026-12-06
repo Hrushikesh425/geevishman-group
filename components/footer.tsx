@@ -17,18 +17,18 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold text-[#102A43]">Company</h2>
+            <h3 className="text-sm font-bold text-[#102A43]">Company</h3>
             <div className="mt-3 flex flex-col text-sm text-[#52677D]">
               <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/">Home</Link>
               <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/about">About Geevishman</Link>
               <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/insights">Insights</Link>
-              <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/services/it">IT Services</Link>
+              <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/services">Our Services</Link>
               <Link className="footer-link inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href="/contact">Contact Us</Link>
             </div>
           </div>
 
           <div>
-            <h2 className="text-sm font-bold text-[#102A43]">Services</h2>
+            <h3 className="text-sm font-bold text-[#102A43]">Services</h3>
             <div className="mt-3 grid grid-cols-1 text-sm text-[#52677D]">
               {sectors.map((sector) => (
                 <Link key={sector.slug} className="inline-flex min-h-9 items-center transition hover:text-[#0B3D91]" href={`/services/${sector.slug}`}>{sector.name.replace(" Sector", "")}</Link>
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold text-[#102A43]">Let&apos;s connect</h2>
+            <h3 className="text-sm font-bold text-[#102A43]">Let&apos;s connect</h3>
             <div className="mt-3 flex flex-col text-sm text-[#52677D]">
               <a className="flex min-h-11 items-start gap-2 py-1.5 leading-6 transition hover:text-[#0B3D91]" href={SITE_MAP_URL} target="_blank" rel="noreferrer"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#08734F]" />{SITE_ADDRESS}</a>
               {SITE_PHONES.map((phone) => <a key={phone.href} className="flex min-h-11 items-center gap-2 transition hover:text-[#0B3D91]" href={phone.href}><Phone className="h-4 w-4 shrink-0 text-[#08734F]" />{phone.label}</a>)}

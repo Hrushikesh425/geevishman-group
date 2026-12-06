@@ -1,19 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect } from "react";
 
 export function CinematicMotion({ children }: { children: React.ReactNode }) {
-  const [showPreloader, setShowPreloader] = useState(false);
-
-  useEffect(() => {
-    const hasSeenIntro = window.sessionStorage.getItem("geevishman-cinematic-intro");
-    if (!hasSeenIntro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShowPreloader(true);
-      window.sessionStorage.setItem("geevishman-cinematic-intro", "true");
-    }
-  }, []);
-
   useEffect(() => {
     let disposed = false;
     let cleanupMotion: (() => void) | undefined;
@@ -62,31 +51,5 @@ export function CinematicMotion({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!showPreloader) return;
-    let disposed = false;
-    let timeline: ReturnType<typeof import("gsap").default.timeline> | null = null;
-    const fallback = window.setTimeout(() => setShowPreloader(false), 1500);
-
-    void (async () => {
-      const { default: gsap } = await import("gsap");
-      if (disposed) return;
-      const preloader = document.querySelector<HTMLElement>("[data-cinematic-preloader]");
-      if (!preloader) return;
-      const logo = preloader.querySelector<HTMLElement>("[data-preloader-logo]");
-      const progress = preloader.querySelector<HTMLElement>("[data-preloader-progress]");
-      timeline = gsap.timeline({ delay: 0.05, onComplete: () => setShowPreloader(false) });
-      timeline.fromTo(logo, { y: 16, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" });
-      timeline.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, "-=0.16");
-      timeline.to(preloader, { yPercent: -100, duration: 0.46, ease: "power4.inOut" }, "+=0.06");
-    })();
-
-    return () => {
-      disposed = true;
-      window.clearTimeout(fallback);
-      timeline?.kill();
-    };
-  }, [showPreloader]);
-
-  return <>{showPreloader && <div className="cinematic-preloader" data-cinematic-preloader aria-hidden="true"><div data-preloader-logo className="cinematic-preloader-logo"><Image className="h-auto w-[210px]" src="/brand/geevishman-horizontal.png" alt="Geevishman" width={556} height={205} /><span className="sr-only">Geevishman</span></div><div className="cinematic-preloader-track"><span data-preloader-progress /></div></div>}{children}</>;
+  return <>{children}</>;
 }

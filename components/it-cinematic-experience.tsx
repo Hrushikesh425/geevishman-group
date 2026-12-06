@@ -182,30 +182,32 @@ export function ITCinematicExperience() {
           return;
         }
         const stepDuration = 0.9;
+        gsap.set(copyStates.slice(1), { autoAlpha: 0, y: 20, filter: "blur(0px)" });
+        gsap.set(visualStates.slice(1), { autoAlpha: 0, y: 20, scale: .98 });
+        gsap.set(copyStates[0], { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        gsap.set(visualStates[0], { autoAlpha: 1, y: 0, scale: 1 });
         const timeline = gsap.timeline({ scrollTrigger: { trigger: section, pin, start: pinStart, end: () => `+=${Math.max(820, Math.min(1280, section.offsetHeight - pin.offsetHeight))}`, scrub: motionTokens.scrub, invalidateOnRefresh: true, anticipatePin: 1 } });
-        timeline.set([...copyStates, ...visualStates], { autoAlpha: 0, y: 20 });
-        timeline.set(copyStates[0], { autoAlpha: 1, y: 0, filter: "blur(0px)" }).set(visualStates[0], { autoAlpha: 1, y: 0, scale: 1 });
         copyStates.forEach((copy, index) => {
           if (index === 0) return;
           const visual = visualStates[index];
           const start = (index - 1) * stepDuration + 0.45;
           timeline.to(copyStates[index - 1], { autoAlpha: 0, y: -16, duration: .2 }, start).to(visualStates[index - 1], { autoAlpha: 0, scale: .97, duration: .2 }, start);
-          timeline.to(copy, { autoAlpha: 1, y: 0, duration: .32 }, start + .08).to(visual, { autoAlpha: 1, y: 0, scale: 1, duration: .32 }, start + .08);
+          timeline.to(copy, { autoAlpha: 1, y: 0, duration: .3 }, start + .18).to(visual, { autoAlpha: 1, y: 0, scale: 1, duration: .3 }, start + .18);
         });
       };
 
-      const setupProblems = (desktop: boolean) => {
+      const setupProblems = () => {
         const section = root.querySelector<HTMLElement>("[data-it-problems]");
-        const pin = root.querySelector<HTMLElement>("[data-it-problem-pin]");
-        if (!section || !pin) return;
+        if (!section) return;
         const rows = gsap.utils.toArray<HTMLElement>("[data-it-problem-row]", section);
-        if (!desktop) {
-          rows.forEach((row) => gsap.fromTo(row, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: motionTokens.standard, scrollTrigger: { trigger: row, start: "top 86%", once: true } }));
-          return;
-        }
-        const stepDuration = 1.25;
-        const timeline = gsap.timeline({ scrollTrigger: { trigger: section, pin, start: pinStart, end: () => `+=${Math.max(1200, Math.min(1800, section.offsetHeight - pin.offsetHeight))}`, scrub: motionTokens.scrub, invalidateOnRefresh: true } });
-        rows.forEach((row, index) => { const solution = row.querySelector<HTMLElement>("[data-it-solution]"); const progress = row.querySelector<HTMLElement>("[data-it-problem-progress]"); timeline.to(row, { autoAlpha: 1, duration: 0.22 }, index * stepDuration).to(solution, { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.52 }, index * stepDuration + 0.16).to(progress, { scaleX: 1, duration: 0.52 }, index * stepDuration + 0.18); });
+        rows.forEach((row) => {
+          const solution = row.querySelector<HTMLElement>("[data-it-solution]");
+          const progress = row.querySelector<HTMLElement>("[data-it-problem-progress]");
+          const scrollTrigger = { trigger: row, start: "top 86%", once: true };
+          gsap.fromTo(row, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: motionTokens.reveal, scrollTrigger });
+          gsap.fromTo(solution, { y: 20, autoAlpha: 0.45 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.08, ease: motionTokens.reveal, scrollTrigger });
+          gsap.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 0.8, delay: 0.08, ease: motionTokens.reveal, scrollTrigger });
+        });
       };
 
       const setupAIShowcase = (desktop: boolean) => {
@@ -245,7 +247,7 @@ export function ITCinematicExperience() {
         const fills = gsap.utils.toArray<HTMLElement>("[data-it-timeline-fill]", section);
         const rail = section.querySelector<HTMLElement>("[data-it-timeline-rail]");
         if (!desktop) {
-          items.forEach((item) => gsap.fromTo(item, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: motionTokens.standard, scrollTrigger: { trigger: item, start: "top 86%", once: true } }));
+          items.forEach((item) => gsap.fromTo(item, { y: 22 }, { y: 0, duration: motionTokens.standard, scrollTrigger: { trigger: item, start: "top 86%", once: true } }));
           return;
         }
         const timeline = gsap.timeline({ scrollTrigger: { trigger: section, pin, start: pinStart, end: () => `+=${Math.max(820, Math.min(1200, section.offsetHeight - pin.offsetHeight))}`, scrub: motionTokens.scrub, invalidateOnRefresh: true } });
@@ -254,8 +256,9 @@ export function ITCinematicExperience() {
       };
 
       setupHero();
-      mm.add("(min-width: 1024px)", () => { setupStory(true); setupProblems(true); setupAIShowcase(true); setupIndustries(true); setupTimeline(true); });
-      mm.add("(max-width: 1023px)", () => { setupStory(false); setupProblems(false); setupAIShowcase(false); setupIndustries(false); setupTimeline(false); });
+      setupProblems();
+      mm.add("(min-width: 1024px)", () => { setupStory(true); setupAIShowcase(true); setupIndustries(true); setupTimeline(true); });
+      mm.add("(max-width: 1023px)", () => { setupStory(false); setupAIShowcase(false); setupIndustries(false); setupTimeline(false); });
       cleanups.push(() => mm.revert());
       requestAnimationFrame(() => ScrollTrigger.refresh());
       }, rootRef);
